@@ -6,17 +6,17 @@
   "versions": [
     {
       "version": "0.1.0",
-      "published_at": "2026-11-30T01:23:33+00:00",
+      "published_at": "2026-11-30T19:52:15+00:00",
       "requires": [],
       "runtime_kind": "js",
       "artifacts": [
         {
           "target": "any",
           "filename": "hya-extra--model-fallback-any.hyabundle",
-          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya-extra--model-fallback-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.2/hya-extra--model-fallback-any.hyabundle",
           "sha256": "356969f296f467f0de04dc1052cbf589bfa22c2589f5b686b60bc36b7d9f1346",
           "size_bytes": 22459,
-          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya-extra--model-fallback-any.hyabundle.sigstore.json"
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.2/hya-extra--model-fallback-any.hyabundle.sigstore.json"
         }
       ]
     }

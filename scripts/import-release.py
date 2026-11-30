@@ -1,13 +1,14 @@
 """Import a downloaded official bundle release into the v1 static catalog."""
+import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
 from hashlib import file_digest
 import json
 from pathlib import Path
 import re
-import sys
 
 REPO = "https://github.com/chrono-foundry/hya-bundles"
+HYA_REPO = "https://github.com/chrono-foundry/hya"
 
 
 def read(path):
@@ -19,7 +20,7 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
-def main(assets, tag, commit):
+def main(assets, tag, commit, hya_versions=()):
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("expected the full bundle release commit")
     checksums = {
@@ -41,19 +42,33 @@ def main(assets, tag, commit):
         if sdk not in checksums:
             raise ValueError(f"{sdk}: missing SDK checksum")
         snapshots[abi["target"]] = abi
-        write(Path("v1/abi") / f'{abi["abi_digest"]}.json',
+        snapshot_path = Path("v1/abi") / f'{abi["abi_digest"]}.json'
+        known_hya_versions = set(hya_versions)
+        if snapshot_path.exists():
+            known_hya_versions.update(read(snapshot_path).get("hya_versions", []))
+        if "hya_version" in abi:
+            known_hya_versions.add(abi["hya_version"])
+        if "abi_semver" in abi:
+            abi_sdk_url = (
+                f'{HYA_REPO}/releases/download/abi-v{abi["abi_semver"]}/'
+                f'hya-abi-sdk-{abi["abi_id"]}-{abi["target"]}.tar.gz'
+            )
+        else:
+            abi_sdk_url = f"{download}/{sdk}"
+        write(snapshot_path,
               dict(schema_version=1, abi_version=abi["abi_version"],
                    abi_digest=abi["abi_digest"], abi_id=abi["abi_id"],
-                   target=abi["target"], rustc=abi["rustc"], hya_versions=[abi["hya_version"]],
-                   abi_sdk_url=f"{download}/{sdk}"))
+                   target=abi["target"], rustc=abi["rustc"],
+                   hya_versions=sorted(known_hya_versions),
+                   abi_sdk_url=abi_sdk_url))
 
     records = defaultdict(list)
     for path in sorted(assets.glob("inventory-*.json")):
         target = path.stem.removeprefix("inventory-")
         for item in read(path):
             records[item["id"]].append((target, item))
-    if len(records) != 30 or len(snapshots) != 3:
-        raise ValueError("expected 30 bundles and ABI snapshots for three targets")
+    if len(records) < 30 or len(snapshots) != 3:
+        raise ValueError("expected at least 30 bundles and ABI snapshots for three targets")
 
     index = []
     for bundle_id, entries in sorted(records.items()):
@@ -100,5 +115,11 @@ def main(assets, tag, commit):
 
 
 if __name__ == "__main__":
-    directory, tag, commit = sys.argv[1:]
-    main(Path(directory), tag, commit)
+    parser = argparse.ArgumentParser(description="Import an official hya-bundles release.")
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("tag")
+    parser.add_argument("commit")
+    parser.add_argument("--hya-version", action="append", default=[],
+                        help="Compatible hya host version(s) to record on decoupled ABI snapshots")
+    args = parser.parse_args()
+    main(args.directory, args.tag, args.commit, args.hya_version)
