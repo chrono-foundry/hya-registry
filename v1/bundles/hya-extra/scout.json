@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "hya-extra/scout",
+  "publisher": "hya-extra",
+  "trust_tier": "official",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-11-30T01:23:33+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya-extra--scout-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya-extra--scout-any.hyabundle",
+          "sha256": "8d378cd44f1b021e8ba27ad9d50c3afaf40494df2433e885f43d04bf36578c1d",
+          "size_bytes": 5785,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya-extra--scout-any.hyabundle.sigstore.json"
+        }
+      ]
+    }
+  ]
+}

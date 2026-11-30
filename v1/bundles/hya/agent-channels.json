@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "hya/agent-channels",
+  "publisher": "hya",
+  "trust_tier": "official",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-11-30T01:23:33+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--agent-channels-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--agent-channels-aarch64-apple-darwin.hyabundle",
+          "sha256": "aadaca4c38d1c6394a7f0eaf0ab9028717136743d8fc8248721dec7d70667385",
+          "size_bytes": 6528131,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--agent-channels-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_version": 2,
+          "abi_digest": "32f2aa0221610f7e6f3602057c4b8556080209f4aab47aced7ee557cd1eea8da"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--agent-channels-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--agent-channels-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "55486d610853bfd6f56fcf047a4516b75f4a6ba4532c94b844a5c48d46877900",
+          "size_bytes": 7113379,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--agent-channels-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_version": 2,
+          "abi_digest": "df28ae98779eea67407068e4b5ee8692c12c688098a78ec8d933286ed4c62648"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--agent-channels-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--agent-channels-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "a7cabad999ca92e3f65c38b8948830dd11fde0b2b82fac73d382d630c181b0ac",
+          "size_bytes": 8151990,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--agent-channels-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_version": 2,
+          "abi_digest": "4e98739e27e950e500a943ffe95c84caa04c683ac3ef75e492aaf4adcbcbab4e"
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "7f3fa110c6005f6d84f945f863c1b086d394b684",
+        "subdir": "bundles/builtin/agent-channels",
+        "crate_dir": "native",
+        "abi_version": 2
+      }
+    }
+  ]
+}

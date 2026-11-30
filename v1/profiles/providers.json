@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "providers",
+  "version": "1.0.0",
+  "description": "Model providers",
+  "bundles": [
+    "hya/provider-anthropic",
+    "hya/provider-google",
+    "hya/provider-openai",
+    "hya/provider-grok"
+  ]
+}

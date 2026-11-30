@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "name": "default",
+  "version": "1.0.0",
+  "description": "All first-party bundles",
+  "bundles": [
+    "hya/hashline",
+    "hya/coding-extras",
+    "hya/multi-agent",
+    "hya/network",
+    "hya/core-skills",
+    "hya/core-commands",
+    "hya/core-agents",
+    "hya/agent-channels",
+    "hya/goal",
+    "hya/loop",
+    "hya/workflow",
+    "hya/plan",
+    "hya/basic-tui-components",
+    "hya/compaction",
+    "hya/workspace-files",
+    "hya/session-title",
+    "hya/provider-anthropic",
+    "hya/provider-google",
+    "hya/provider-openai",
+    "hya/provider-grok",
+    "hya/direct-shell"
+  ]
+}

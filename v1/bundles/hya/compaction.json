@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "hya/compaction",
+  "publisher": "hya",
+  "trust_tier": "official",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-11-30T01:23:33+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--compaction-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--compaction-aarch64-apple-darwin.hyabundle",
+          "sha256": "583d97aa4ebf3276976cf259bf5f7a6731e27eea37a3f97d6144a373416e9b2e",
+          "size_bytes": 3583762,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--compaction-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_version": 2,
+          "abi_digest": "32f2aa0221610f7e6f3602057c4b8556080209f4aab47aced7ee557cd1eea8da"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--compaction-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--compaction-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "c9e775e2930e28c2c22374f9062b34f8532c9e7c18e8e441cc1ed67b413cac0a",
+          "size_bytes": 3949659,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--compaction-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_version": 2,
+          "abi_digest": "df28ae98779eea67407068e4b5ee8692c12c688098a78ec8d933286ed4c62648"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--compaction-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--compaction-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "31478f0c19d9c10ba3844ff75f88a2c86582efa69918d93325a757e6b0fa884d",
+          "size_bytes": 4395851,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--compaction-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_version": 2,
+          "abi_digest": "4e98739e27e950e500a943ffe95c84caa04c683ac3ef75e492aaf4adcbcbab4e"
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "7f3fa110c6005f6d84f945f863c1b086d394b684",
+        "subdir": "bundles/builtin/compaction",
+        "crate_dir": "native",
+        "abi_version": 2
+      }
+    }
+  ]
+}

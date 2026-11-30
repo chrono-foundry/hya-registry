@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "hya-extra/jev-model-router",
+  "publisher": "hya-extra",
+  "trust_tier": "official",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-11-30T01:23:33+00:00",
+      "requires": [],
+      "runtime_kind": "js",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya-extra--jev-model-router-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya-extra--jev-model-router-any.hyabundle",
+          "sha256": "71649bbe127db37983e1647bc1c0c370455580c4b9cea88dd6143d99b72c9300",
+          "size_bytes": 59178,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya-extra--jev-model-router-any.hyabundle.sigstore.json"
+        }
+      ]
+    }
+  ]
+}

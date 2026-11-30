@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "abi_version": 2,
+  "abi_digest": "32f2aa0221610f7e6f3602057c4b8556080209f4aab47aced7ee557cd1eea8da",
+  "abi_id": "v2-32f2aa0221610f7e",
+  "target": "aarch64-apple-darwin",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "hya_versions": [
+    "0.52.2"
+  ],
+  "abi_sdk_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya-abi-sdk-v2-32f2aa0221610f7e.tar.gz"
+}
