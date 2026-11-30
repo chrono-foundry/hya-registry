@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "abi_version": 2,
+  "abi_digest": "87b6f96c190e5a5c212d4629319a91959e6d6477e63b7b708ca8838748eea30d",
+  "abi_id": "v2-87b6f96c190e5a5c",
+  "target": "x86_64-unknown-linux-gnu",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "hya_versions": [
+    "0.53.1"
+  ],
+  "abi_sdk_url": "https://github.com/chrono-foundry/hya/releases/download/abi-v2.0.0/hya-abi-sdk-v2-87b6f96c190e5a5c-x86_64-unknown-linux-gnu.tar.gz"
+}

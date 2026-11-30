@@ -6,44 +6,44 @@
   "versions": [
     {
       "version": "0.1.0",
-      "published_at": "2026-11-30T01:23:33+00:00",
+      "published_at": "2026-11-30T19:52:15+00:00",
       "requires": [],
       "runtime_kind": "native",
       "artifacts": [
         {
           "target": "aarch64-apple-darwin",
           "filename": "hya--plan-aarch64-apple-darwin.hyabundle",
-          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--plan-aarch64-apple-darwin.hyabundle",
-          "sha256": "847ed6d9db9059fc4a234b9fd86983a39e0075e632cfa558569532eccaff5607",
-          "size_bytes": 3055293,
-          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--plan-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.2/hya--plan-aarch64-apple-darwin.hyabundle",
+          "sha256": "cafde53d61b608badec9f6ccef3155b8e3c3802d460d3e185a36ce1766e36bc9",
+          "size_bytes": 2940345,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.2/hya--plan-aarch64-apple-darwin.hyabundle.sigstore.json",
           "abi_version": 2,
-          "abi_digest": "32f2aa0221610f7e6f3602057c4b8556080209f4aab47aced7ee557cd1eea8da"
+          "abi_digest": "3b7a2323da98ad998ac131b34b846e7678ef228680671c9b30ac75636e9e0f91"
         },
         {
           "target": "aarch64-unknown-linux-gnu",
           "filename": "hya--plan-aarch64-unknown-linux-gnu.hyabundle",
-          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--plan-aarch64-unknown-linux-gnu.hyabundle",
-          "sha256": "04fa7c0d779e92db18f33f8557684ab19644f2ee790e123a9901d8d173e3ee3d",
-          "size_bytes": 3373569,
-          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--plan-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.2/hya--plan-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "1af9c65969c43e7e768e5a6c798729f50a7eb8b13ac426b05acaa6976c967283",
+          "size_bytes": 3272321,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.2/hya--plan-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
           "abi_version": 2,
-          "abi_digest": "df28ae98779eea67407068e4b5ee8692c12c688098a78ec8d933286ed4c62648"
+          "abi_digest": "d2fa4dde6f1bc00d4ca27095dd783a6f615a5b6358239c4ff0f393a9bcbd02bb"
         },
         {
           "target": "x86_64-unknown-linux-gnu",
           "filename": "hya--plan-x86_64-unknown-linux-gnu.hyabundle",
-          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--plan-x86_64-unknown-linux-gnu.hyabundle",
-          "sha256": "f965461babab561080e6a04551163822ddb546923636f56bdc8b7c156e9e744a",
-          "size_bytes": 3804117,
-          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.1/hya--plan-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.2/hya--plan-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "1f860740939799f3a0b468e255251c75b034b9e1f4bc4f9c87c57a3c6cd70146",
+          "size_bytes": 3735425,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.1.2/hya--plan-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
           "abi_version": 2,
-          "abi_digest": "4e98739e27e950e500a943ffe95c84caa04c683ac3ef75e492aaf4adcbcbab4e"
+          "abi_digest": "87b6f96c190e5a5c212d4629319a91959e6d6477e63b7b708ca8838748eea30d"
         }
       ],
       "source": {
         "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
-        "commit": "7f3fa110c6005f6d84f945f863c1b086d394b684",
+        "commit": "75cae0f3cc4ec2ad85e3c4924254eb362b6ecd21",
         "subdir": "bundles/builtin/plan",
         "crate_dir": "native",
         "abi_version": 2

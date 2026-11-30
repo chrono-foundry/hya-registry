@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T01:23:33+00:00",
+  "generated_at": "2026-11-30T19:52:15+00:00",
   "profiles": [
     "default",
     "minimal",
@@ -27,6 +27,22 @@
         "x86_64-unknown-linux-gnu"
       ],
       "supports_source_build": true
+    },
+    {
+      "id": "hya-extra/disk-inspector",
+      "publisher": "hya-extra",
+      "name": "disk-inspector",
+      "summary": "",
+      "runtime_kind": "js",
+      "has_tui": true,
+      "trust_tier": "official",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
     },
     {
       "id": "hya-extra/jev-model-router",
