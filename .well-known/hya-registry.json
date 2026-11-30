@@ -1,0 +1,10 @@
+{
+  "protocol_version": 1,
+  "name": "official",
+  "display_name": "Official Hya Registry",
+  "index_url": "https://raw.githubusercontent.com/chrono-foundry/hya-registry/main/v1/index.json",
+  "bundle_url_template": "https://raw.githubusercontent.com/chrono-foundry/hya-registry/main/v1/bundles/{publisher}/{name}.json",
+  "profile_url_template": "https://raw.githubusercontent.com/chrono-foundry/hya-registry/main/v1/profiles/{name}.json",
+  "abi_url_template": "https://raw.githubusercontent.com/chrono-foundry/hya-registry/main/v1/abi/{abi_digest}.json",
+  "advisories_url": "https://raw.githubusercontent.com/chrono-foundry/hya-registry/main/v1/advisories.json"
+}
