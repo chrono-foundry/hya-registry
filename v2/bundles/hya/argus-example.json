@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "id": "hya/argus-example",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--argus-example-any.hyabundle",
+          "download_url": "v2/artifacts/hya--argus-example-any.hyabundle",
+          "sha256": "5baca05c40b4426877da13c7a7680610f543838a7bfb702fa964c4546a980c24",
+          "size_bytes": 18380
+        }
+      ]
+    }
+  ]
+}

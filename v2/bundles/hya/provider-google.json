@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "id": "hya/provider-google",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--provider-google-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--provider-google-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "a637ba798215cb11821a92c3153974ffc3469d07e71122d5335081ef1f9a0bce",
+          "size_bytes": 8679339,
+          "abi_major": 3
+        }
+      ]
+    }
+  ]
+}

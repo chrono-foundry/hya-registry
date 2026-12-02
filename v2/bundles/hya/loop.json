@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "hya/loop",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--loop-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--loop-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "9643ff5468e50cfd73567b2850188702b970638fd30c1f3368383da47d094b4f",
+          "size_bytes": 18236685,
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 4,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 7,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 5,
+              "min_revision": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

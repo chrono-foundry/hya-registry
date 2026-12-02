@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "id": "hya-extra/scout",
+  "publisher": "hya-extra",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya-extra--scout-any.hyabundle",
+          "download_url": "v2/artifacts/hya-extra--scout-any.hyabundle",
+          "sha256": "8d378cd44f1b021e8ba27ad9d50c3afaf40494df2433e885f43d04bf36578c1d",
+          "size_bytes": 5785
+        }
+      ]
+    }
+  ]
+}

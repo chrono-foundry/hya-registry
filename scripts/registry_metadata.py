@@ -1,0 +1,37 @@
+"""Shared metadata for the release importer and catalog validator."""
+import json
+import re
+
+NATIVE_TARGETS = {"aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"}
+PROFILES = ("default", "minimal", "providers", "tui")
+_NUM = r"(0|[1-9][0-9]*)"
+_LABEL = r"[0-9A-Za-z-]+"
+_SEMVER = re.compile(
+    rf"{_NUM}\.{_NUM}\.{_NUM}(?:-({_LABEL}(?:\.{_LABEL})*))?(?:\+({_LABEL}(?:\.{_LABEL})*))?"
+)
+
+
+def version_key(value):
+    match = _SEMVER.fullmatch(value)
+    if match is None:
+        raise ValueError(f"invalid SemVer {value!r}")
+    major, minor, patch, pre, build = match.groups()
+    core = tuple(int(part) for part in (major, minor, patch))
+    identifiers = []
+    for label in pre.split(".") if pre else ():
+        if label.isascii() and label.isdigit():
+            if len(label) > 1 and label.startswith("0"):
+                raise ValueError(f"invalid SemVer {value!r}")
+            identifiers.append((0, int(label)))
+        else:
+            identifiers.append((1, label))
+    return core, pre is None, tuple(identifiers), build or ""
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n")

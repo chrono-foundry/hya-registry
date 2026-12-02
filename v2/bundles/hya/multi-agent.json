@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "hya/multi-agent",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--multi-agent-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--multi-agent-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "3fd1934b1871894bbe5fdaecc4c3fddcb5e23f95c746e74046d06642d473eacb",
+          "size_bytes": 29905899,
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 2,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 4,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 5,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 7,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 8,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 11,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

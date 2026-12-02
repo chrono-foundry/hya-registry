@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "id": "hya-extra/model-fallback",
+  "publisher": "hya-extra",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "js",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya-extra--model-fallback-any.hyabundle",
+          "download_url": "v2/artifacts/hya-extra--model-fallback-any.hyabundle",
+          "sha256": "356969f296f467f0de04dc1052cbf589bfa22c2589f5b686b60bc36b7d9f1346",
+          "size_bytes": 22459
+        }
+      ]
+    }
+  ]
+}

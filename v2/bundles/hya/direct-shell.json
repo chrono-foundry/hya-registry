@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "id": "hya/direct-shell",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--direct-shell-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--direct-shell-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "a8fbd27d1b746fdace6edf284841a1a0e6fab5196f46558feb492cd7d02765ca",
+          "size_bytes": 5248997,
+          "abi_major": 3
+        }
+      ]
+    }
+  ]
+}

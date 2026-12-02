@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "hya/provider-openai",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--provider-openai-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--provider-openai-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "f68783db1afc51cda79aa1ad9674b57b441e7f251b0d7532b6d9f072975a7aa5",
+          "size_bytes": 17387169,
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 203,
+              "min_revision": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

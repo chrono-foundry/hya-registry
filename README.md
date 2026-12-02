@@ -1,16 +1,62 @@
 # Hya official registry
 
-Hya reads this repository's Open Static Registry Protocol v1 files from
+This repository serves the Hya bundle catalog from
 `https://raw.githubusercontent.com/chrono-foundry/hya-registry/main`.
-Run `hya bundle search --remote ""` to browse the catalog. The discovery
-document at `/.well-known/hya-registry.json` gives the URL templates for the
-index, bundle manifests, profiles, ABI snapshots, and signed advisories.
+Registry v2 describes Native ABI v3 and portable bundles. Its `default`
+profile pins 21 first-party packages.
 
-Push an `advisories-v*` tag to sign the exact bytes of `v1/advisories.json`.
-Copy the advisory and its detached proof from that release to `v1/` together.
+## Use and refresh the catalog
 
-To refresh the catalog from a bundle release, download its assets to a local
-directory and run `python3 scripts/import-release.py <asset-dir> <tag> <commit>`
-with the full bundle source commit. Run `python3 scripts/validate-registry.py`
-before publishing. The importer checks release checksums and records the exact
-asset URLs, digests, sizes, and ABI identities consumed by Hya.
+```sh
+hya bundle search --remote ""
+hya bundle install --profile default -y
+```
+
+Download the assets from the signed bundle release and run these commands
+with its tag and full source commit.
+
+```sh
+python3 scripts/import-release.py <asset-dir> <tag> <commit> --protocol 2
+python3 scripts/validate-registry.py
+python3 -m unittest discover -s scripts
+```
+
+The importer verifies release checksums and requires detached Sigstore
+proofs for all release archives. Signed imports require the portable
+inventory and native inventories for x86-64 Linux, ARM64 Linux, and ARM64
+macOS. The v3 source recipe can hold one SDK URL. It points to the x86-64
+Linux archive. For source builds on another target, set
+`HYA_ABI_SDK_ARCHIVE` to the matching SDK from the same release.
+
+A local review build can generate catalog metadata with
+`python3 scripts/import-release.py <asset-dir> --protocol 2 --local` and
+validate it offline with `python3 scripts/validate-registry.py --allow-local`.
+Serve the archived packages from that directory under `/v2/artifacts/`.
+The review catalog records the actual built targets and checksums. The
+implicit official registry requires signed archives, so an official install
+test also needs detached fixture proofs and an isolated trust root. Default
+`python3 scripts/validate-registry.py` rejects `trust_tier: "local"` catalogs
+and relative download URLs in CI; import the signed multi-target release to
+replace the local review catalog before public deployment.
+
+## Registry v2 and v1 deprecation
+
+`/.well-known/hya-registry-v2.json` points to `/v2/index.json`, bundle
+manifests under `/v2/bundles/<publisher>/<name>.json`, and named profiles
+under `/v2/profiles/`. Discovery uses protocol version 2. The index, manifests,
+and profiles use schema version 2 and accept additive fields. Native
+artifacts declare `abi_major: 3`, the Rust target triple, encoding, and
+interface requirements. Portable artifacts use target `any`. The advisory
+feed at `/v2/advisories.json` uses advisory schema version 1 and has an
+adjacent `.sigstore.json` proof.
+
+Registry Schema v1, `/.well-known/hya-registry.json`, and all `/v1/**`
+routes are **deprecated**. Hya 0.53.0 through 0.55.x can continue using the
+original v1 catalog, ABI v2 archives, and ABI snapshots. V2 discovery records
+the deprecation so that strict v1 clients still receive the original
+discovery fields. Use `--protocol 1` for legacy release imports. They merge
+new versions and ABI artifacts into the history.
+
+The advisory release workflow signs the exact bytes of `v1/advisories.json`
+on an `advisories-v*` tag. Publish those exact advisory bytes and the detached
+proof together at both advisory routes.

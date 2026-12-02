@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "id": "hya-extra/orchestrator",
+  "publisher": "hya-extra",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "js",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya-extra--orchestrator-any.hyabundle",
+          "download_url": "v2/artifacts/hya-extra--orchestrator-any.hyabundle",
+          "sha256": "596a2e4610ae6a519a31e53827296c05252d96eb043a1e3b0dd17f895218c240",
+          "size_bytes": 236147
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,566 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-02T21:15:45+00:00",
+  "profiles": [
+    "default",
+    "minimal",
+    "providers",
+    "tui"
+  ],
+  "bundles": [
+    {
+      "id": "example/mini-agents",
+      "publisher": "example",
+      "name": "mini-agents",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": true,
+      "trust_tier": "local",
+      "capabilities": [
+        "tools"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya-extra/disk-inspector",
+      "publisher": "hya-extra",
+      "name": "disk-inspector",
+      "summary": "",
+      "runtime_kind": "js",
+      "has_tui": true,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya-extra/jev-model-router",
+      "publisher": "hya-extra",
+      "name": "jev-model-router",
+      "summary": "",
+      "runtime_kind": "js",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya-extra/model-fallback",
+      "publisher": "hya-extra",
+      "name": "model-fallback",
+      "summary": "",
+      "runtime_kind": "js",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya-extra/orchestrator",
+      "publisher": "hya-extra",
+      "name": "orchestrator",
+      "summary": "",
+      "runtime_kind": "js",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya-extra/scout",
+      "publisher": "hya-extra",
+      "name": "scout",
+      "summary": "",
+      "runtime_kind": "static",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya-extra/token-summary",
+      "publisher": "hya-extra",
+      "name": "token-summary",
+      "summary": "",
+      "runtime_kind": "js",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya-extra/zvec-grep",
+      "publisher": "hya-extra",
+      "name": "zvec-grep",
+      "summary": "",
+      "runtime_kind": "static",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/agent-channels",
+      "publisher": "hya",
+      "name": "agent-channels",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": true,
+      "trust_tier": "local",
+      "capabilities": [
+        "tools",
+        "hooks",
+        "services",
+        "schemas",
+        "apis"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/argus-example",
+      "publisher": "hya",
+      "name": "argus-example",
+      "summary": "",
+      "runtime_kind": "static",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/basic-tui-components",
+      "publisher": "hya",
+      "name": "basic-tui-components",
+      "summary": "",
+      "runtime_kind": "static",
+      "has_tui": true,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/cli-driver-example",
+      "publisher": "hya",
+      "name": "cli-driver-example",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "drivers",
+        "apis"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/coding-extras",
+      "publisher": "hya",
+      "name": "coding-extras",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "tools",
+        "hooks",
+        "services",
+        "apis"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/compaction",
+      "publisher": "hya",
+      "name": "compaction",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "rewriters"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/core-agents",
+      "publisher": "hya",
+      "name": "core-agents",
+      "summary": "",
+      "runtime_kind": "static",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/core-commands",
+      "publisher": "hya",
+      "name": "core-commands",
+      "summary": "",
+      "runtime_kind": "static",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/core-skills",
+      "publisher": "hya",
+      "name": "core-skills",
+      "summary": "",
+      "runtime_kind": "static",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "any"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/direct-shell",
+      "publisher": "hya",
+      "name": "direct-shell",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "hooks"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/goal",
+      "publisher": "hya",
+      "name": "goal",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "services",
+        "drivers"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/hashline",
+      "publisher": "hya",
+      "name": "hashline",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "tools"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/loop",
+      "publisher": "hya",
+      "name": "loop",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "services",
+        "drivers"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/multi-agent",
+      "publisher": "hya",
+      "name": "multi-agent",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": true,
+      "trust_tier": "local",
+      "capabilities": [
+        "tools",
+        "hooks",
+        "services",
+        "apis"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/network",
+      "publisher": "hya",
+      "name": "network",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "tools",
+        "hooks",
+        "services"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/plan",
+      "publisher": "hya",
+      "name": "plan",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": true,
+      "trust_tier": "local",
+      "capabilities": [
+        "tools",
+        "hooks"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/provider-anthropic",
+      "publisher": "hya",
+      "name": "provider-anthropic",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "providers"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/provider-google",
+      "publisher": "hya",
+      "name": "provider-google",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "providers"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/provider-grok",
+      "publisher": "hya",
+      "name": "provider-grok",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "providers"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/provider-openai",
+      "publisher": "hya",
+      "name": "provider-openai",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "providers"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/session-title",
+      "publisher": "hya",
+      "name": "session-title",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "hooks",
+        "services"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/workflow",
+      "publisher": "hya",
+      "name": "workflow",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": true,
+      "trust_tier": "local",
+      "capabilities": [
+        "tools",
+        "services",
+        "apis"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    },
+    {
+      "id": "hya/workspace-files",
+      "publisher": "hya",
+      "name": "workspace-files",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "local",
+      "capabilities": [
+        "apis",
+        "hooks"
+      ],
+      "latest_version": "0.2.0",
+      "tags": [],
+      "supported_targets": [
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": false
+    }
+  ]
+}

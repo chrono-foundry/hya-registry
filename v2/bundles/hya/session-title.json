@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "hya/session-title",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [
+        "hya/core-agents"
+      ],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--session-title-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--session-title-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "9e0291df921a198e1757b3e61b3310f55d73f602224666f79ccb75dd26e1f4a6",
+          "size_bytes": 16954046,
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 4,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 10,
+              "min_revision": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

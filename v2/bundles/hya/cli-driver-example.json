@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "id": "hya/cli-driver-example",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--cli-driver-example-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--cli-driver-example-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "4723a0bdcdc55497c9f6f4ef409c0e97ef05444e5e2fe8e7ebe4dc44da7af5d4",
+          "size_bytes": 4767680,
+          "abi_major": 3
+        }
+      ]
+    }
+  ]
+}

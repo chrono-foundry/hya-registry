@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "id": "hya/basic-tui-components",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--basic-tui-components-any.hyabundle",
+          "download_url": "v2/artifacts/hya--basic-tui-components-any.hyabundle",
+          "sha256": "a73c825baddef5af69a9170f975c636a6298ce9e3c1b9bd308908b1f13228e64",
+          "size_bytes": 87005
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "id": "hya/compaction",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--compaction-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--compaction-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "332e754b52caf21b0bc86273100858ca7ca8a04ad38f170ce19f84e5ad528e91",
+          "size_bytes": 15392261,
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 12,
+              "min_revision": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

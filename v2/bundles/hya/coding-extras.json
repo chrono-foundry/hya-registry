@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "hya/coding-extras",
+  "publisher": "hya",
+  "trust_tier": "local",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "published_at": "2026-12-02T21:15:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--coding-extras-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "v2/artifacts/hya--coding-extras-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "d86c885e24de6be5c8386f21457deb0f764cb546bbb8a09fbcd327cfb54f3c29",
+          "size_bytes": 21642829,
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
