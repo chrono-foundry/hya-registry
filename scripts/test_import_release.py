@@ -1,0 +1,146 @@
+"""Exercise release ingestion against a copy of the published v1 catalog."""
+from contextlib import chdir
+from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
+import json
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+import unittest
+
+from registry_metadata import NATIVE_TARGETS, read, write
+
+SCRIPTS = Path(__file__).resolve().parent
+SPEC = spec_from_file_location("import_release", SCRIPTS / "import-release.py")
+IMPORTER = module_from_spec(SPEC)
+SPEC.loader.exec_module(IMPORTER)
+
+VAL_SPEC = spec_from_file_location("validate_registry", SCRIPTS / "validate-registry.py")
+VALIDATOR = module_from_spec(VAL_SPEC)
+VAL_SPEC.loader.exec_module(VALIDATOR)
+
+
+def contents(root):
+    return {path.relative_to(root): path.read_bytes() for path in root.rglob("*") if path.is_file()}
+
+
+class ImportReleaseTest(unittest.TestCase):
+    def setUp(self):
+        scratch = self.enterContext(TemporaryDirectory())
+        self.enterContext(chdir(scratch))
+        shutil.copytree(SCRIPTS.parent / "v1", "v1")
+        shutil.copytree(SCRIPTS.parent / ".well-known", ".well-known")
+        self.index = read(Path("v1/index.json"))
+        self.legacy = contents(Path("v1"))
+        self.discovery = contents(Path(".well-known"))
+
+    def make_assets(self, major, version, *, local=False):
+        assets = Path("assets-" + ("local" if local else str(major)) + "-" + version)
+        assets.mkdir()
+        targets = {"x86_64-unknown-linux-gnu"} if local else NATIVE_TARGETS
+        for target in sorted(targets | {"any"}):
+            inventory = []
+            for entry in self.index["bundles"]:
+                kind = entry["runtime_kind"]
+                if (kind == "native") == (target == "any"):
+                    continue
+                filename = f'{entry["id"].replace("/", "--")}-{target}.hyabundle'
+                (assets / filename).write_bytes(f"fixture: {version} {filename}".encode())
+                if not local:
+                    (assets / f"{filename}.sigstore.json").write_text("detached proof fixture")
+                row = dict(id=entry["id"], summary=entry["summary"], version=version,
+                           runtime_kind=kind, filename=filename,
+                           capabilities=entry["capabilities"], has_tui=entry["has_tui"],
+                           requires=[], crate_dir="native", subdir=f'bundles/{entry["name"]}')
+                if kind == "native":
+                    row["abi_version"] = major
+                    if major == 3:
+                        row.update(encoding="protobuf", required_interfaces=[
+                            dict(interface_id=1, min_revision=1)
+                        ], optional_interfaces=[])
+                inventory.append(row)
+            write(assets / f"inventory-{target}.json", inventory)
+            if major == 2 and target != "any":
+                legacy = read(Path("v1/bundles/hya/multi-agent.json"))
+                artifact = next(a for a in legacy["versions"][0]["artifacts"] if a["target"] == target)
+                abi = read(Path("v1/abi") / (artifact["abi_digest"] + ".json"))
+                write(assets / f"abi-manifest-{target}.json", abi)
+                (assets / f'hya-abi-sdk-{abi["abi_id"]}.tar.gz').write_bytes(b"SDK fixture")
+        if major == 3 and not local:
+            for target in targets:
+                (assets / f"hya-abi-v3-sdk-0.1.0-{target}.tar.gz").write_bytes(b"SDK v3 fixture")
+        files = contents(assets)
+        (assets / "SHA256SUMS").write_text("".join(
+            f"{sha256(data).hexdigest()}  {path}\n" for path, data in files.items()
+        ))
+        return assets
+
+    def test_v1_reimport_deduplicates_and_new_release_preserves_published_versions(self):
+        same = self.make_assets(2, "0.1.0")
+        IMPORTER.main(same, "v0.1.0", "a" * 40)
+        for path, data in self.legacy.items():
+            if path != Path("index.json"):
+                self.assertEqual((Path("v1") / path).read_bytes(), data, path)
+
+        newer = self.make_assets(2, "0.1.1")
+        IMPORTER.main(newer, "v0.1.1", "b" * 40)
+        for path, data in self.legacy.items():
+            if path.parts[0] == "bundles":
+                version = read(Path("v1") / path)["versions"]
+                self.assertEqual([entry["version"] for entry in version], ["0.1.1", "0.1.0"])
+                self.assertEqual(version[1:], json.loads(data)["versions"])
+            elif path != Path("index.json"):
+                self.assertEqual((Path("v1") / path).read_bytes(), data, path)
+        self.assertFalse(Path("v2").exists())
+
+    def test_v2_local_import_keeps_v1_byte_identical(self):
+        assets = self.make_assets(3, "0.2.0", local=True)
+        IMPORTER.main(assets, protocol=2, local=True)
+        self.assertEqual(contents(Path("v1")), self.legacy)
+        self.assertEqual(contents(Path(".well-known")), self.discovery)
+        bundle = read(Path("v2/bundles/hya/multi-agent.json"))
+        self.assertEqual(bundle["trust_tier"], "local")
+        [archive] = bundle["versions"][0]["artifacts"]
+        self.assertEqual(archive["target"], "x86_64-unknown-linux-gnu")
+        self.assertEqual(archive["abi_major"], 3)
+        self.assertNotIn("abi_digest", archive)
+        self.assertNotIn("sigstore_bundle_url", archive)
+        self.assertIn("hya/multi-agent@0.2.0", read(Path("v2/profiles/default.json"))["bundles"])
+
+    def test_v2_signed_import_replaces_local_preview_and_keeps_v1_byte_identical(self):
+        IMPORTER.main(self.make_assets(3, "0.2.0", local=True), protocol=2, local=True)
+        IMPORTER.main(self.make_assets(3, "0.2.0"), "v0.2.0", "c" * 40, protocol=2)
+        self.assertEqual(contents(Path("v1")), self.legacy)
+        self.assertEqual(contents(Path(".well-known")), self.discovery)
+        bundle = read(Path("v2/bundles/hya/multi-agent.json"))
+        self.assertEqual(bundle["trust_tier"], "official")
+        [release] = bundle["versions"]
+        self.assertEqual({a["target"] for a in release["artifacts"]}, NATIVE_TARGETS)
+        self.assertTrue(all(a["sigstore_bundle_url"].endswith(".sigstore.json")
+                            for a in release["artifacts"]))
+        self.assertEqual(release["source"]["required_interfaces"],
+                         release["artifacts"][0]["required_interfaces"])
+        shutil.copy2("v1/advisories.json", "v2/advisories.json")
+        shutil.copy2("v1/advisories.json.sigstore.json", "v2/advisories.json.sigstore.json")
+        VALIDATOR.validate_catalog(1)
+        VALIDATOR.validate_catalog(2)
+
+    def test_validator_blocks_local_preview_by_default_and_allows_explicit_opt_in(self):
+        IMPORTER.main(self.make_assets(3, "0.2.0", local=True), protocol=2, local=True)
+        shutil.copy2("v1/advisories.json", "v2/advisories.json")
+        shutil.copy2("v1/advisories.json.sigstore.json", "v2/advisories.json.sigstore.json")
+        with self.assertRaisesRegex(ValueError, "local preview catalog cannot be published"):
+            VALIDATOR.validate_catalog(2)
+        VALIDATOR.validate_catalog(2, allow_local=True)
+
+    def test_v1_reimport_merges_explicit_hya_version_into_existing_snapshot(self):
+        assets = self.make_assets(2, "0.1.0")
+        IMPORTER.main(assets, "v0.1.0", "a" * 40, hya_versions=("0.55.9",))
+        legacy = read(Path("v1/bundles/hya/multi-agent.json"))
+        for artifact in legacy["versions"][0]["artifacts"]:
+            snapshot = read(Path("v1/abi") / (artifact["abi_digest"] + ".json"))
+            self.assertIn("0.55.9", snapshot["hya_versions"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,15 @@
+{
+  "protocol_version": 2,
+  "name": "official",
+  "display_name": "Official Hya Registry",
+  "index_url": "v2/index.json",
+  "bundle_url_template": "v2/bundles/{publisher}/{name}.json",
+  "profile_url_template": "v2/profiles/{name}.json",
+  "advisories_url": "v2/advisories.json",
+  "deprecated": {
+    "protocol_version": 1,
+    "schema_version": 1,
+    "discovery": "/.well-known/hya-registry.json",
+    "routes": "/v1/**"
+  }
+}

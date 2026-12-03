@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "id": "hya/argus-example",
+  "publisher": "hya",
+  "trust_tier": "official",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-12-03T20:35:51+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--argus-example-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--argus-example-any.hyabundle",
+          "sha256": "5baca05c40b4426877da13c7a7680610f543838a7bfb702fa964c4546a980c24",
+          "size_bytes": 18380,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--argus-example-any.hyabundle.sigstore.json"
+        }
+      ]
+    }
+  ]
+}

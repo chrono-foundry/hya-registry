@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "id": "hya/core-skills",
+  "publisher": "hya",
+  "trust_tier": "official",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "published_at": "2026-12-03T20:35:51+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--core-skills-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--core-skills-any.hyabundle",
+          "sha256": "4f9a933a604d210d9286dddbf5e54acb24133e9513253453bcf8ce11b74cc04b",
+          "size_bytes": 26597,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--core-skills-any.hyabundle.sigstore.json"
+        }
+      ]
+    }
+  ]
+}
