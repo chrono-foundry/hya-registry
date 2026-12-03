@@ -2,20 +2,123 @@
   "schema_version": 2,
   "id": "hya/multi-agent",
   "publisher": "hya",
-  "trust_tier": "local",
+  "trust_tier": "official",
   "versions": [
     {
       "version": "0.2.0",
-      "published_at": "2026-12-02T21:15:45+00:00",
+      "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
       "runtime_kind": "native",
       "artifacts": [
         {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--multi-agent-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--multi-agent-aarch64-apple-darwin.hyabundle",
+          "sha256": "b17cd1df011010269d55f865ea0bc7bc5b71e4de972d49f61e8cefc099b92eb7",
+          "size_bytes": 25290756,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--multi-agent-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 2,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 4,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 5,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 7,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 8,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 11,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 2
+            }
+          ]
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--multi-agent-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--multi-agent-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "9f354eab1784bc79f2df6f528f56b0d69718882a15188b85898b56aa2afc0567",
+          "size_bytes": 27970616,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--multi-agent-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 2,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 4,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 5,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 7,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 8,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 11,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 2
+            }
+          ]
+        },
+        {
           "target": "x86_64-unknown-linux-gnu",
           "filename": "hya--multi-agent-x86_64-unknown-linux-gnu.hyabundle",
-          "download_url": "v2/artifacts/hya--multi-agent-x86_64-unknown-linux-gnu.hyabundle",
-          "sha256": "3fd1934b1871894bbe5fdaecc4c3fddcb5e23f95c746e74046d06642d473eacb",
-          "size_bytes": 29905899,
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--multi-agent-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "19a373f2e403b9465c309564a6daa5e7e2f0c9ffaae036eafec7e101e1daca20",
+          "size_bytes": 29897295,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--multi-agent-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
           "abi_major": 3,
           "required_interfaces": [
             {
@@ -60,7 +163,57 @@
             }
           ]
         }
-      ]
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "6e2a272d9b8c28addd36e90040443d29f186a4b3",
+        "subdir": "bundles/builtin/multi-agent",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "required_interfaces": [
+          {
+            "interface_id": 1,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 2,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 3,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 4,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 5,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 6,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 7,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 8,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 11,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 13,
+            "min_revision": 2
+          }
+        ],
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
     }
   ]
 }

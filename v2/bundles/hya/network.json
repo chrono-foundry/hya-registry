@@ -2,20 +2,59 @@
   "schema_version": 2,
   "id": "hya/network",
   "publisher": "hya",
-  "trust_tier": "local",
+  "trust_tier": "official",
   "versions": [
     {
       "version": "0.2.0",
-      "published_at": "2026-12-02T21:15:45+00:00",
+      "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
       "runtime_kind": "native",
       "artifacts": [
         {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--network-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--network-aarch64-apple-darwin.hyabundle",
+          "sha256": "24d7ff7d8c42814bc0509b83cee9228db56dbabc7bf26a229dd046eb76ccf656",
+          "size_bytes": 22631179,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--network-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--network-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--network-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "8cb623eaa43b947e748c2ae17fb769081fc68ab8aab7ea86835fcccf2bba035d",
+          "size_bytes": 25483923,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--network-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
           "target": "x86_64-unknown-linux-gnu",
           "filename": "hya--network-x86_64-unknown-linux-gnu.hyabundle",
-          "download_url": "v2/artifacts/hya--network-x86_64-unknown-linux-gnu.hyabundle",
-          "sha256": "51da9200d1ebc4e220a591dd348257ade596f169effbf35f1ca57dfbebb76413",
-          "size_bytes": 26574594,
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--network-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "cfb0b0f7c4547fc8fc7c1fbc5b43c002714b1b92774fdbb6e13dfb5d93184cb2",
+          "size_bytes": 26454122,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--network-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
           "abi_major": 3,
           "required_interfaces": [
             {
@@ -28,7 +67,25 @@
             }
           ]
         }
-      ]
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "6e2a272d9b8c28addd36e90040443d29f186a4b3",
+        "subdir": "bundles/builtin/network",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "required_interfaces": [
+          {
+            "interface_id": 6,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 13,
+            "min_revision": 1
+          }
+        ],
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
     }
   ]
 }

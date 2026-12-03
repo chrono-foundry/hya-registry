@@ -2,20 +2,21 @@
   "schema_version": 2,
   "id": "hya/core-agents",
   "publisher": "hya",
-  "trust_tier": "local",
+  "trust_tier": "official",
   "versions": [
     {
       "version": "0.1.0",
-      "published_at": "2026-12-02T21:15:45+00:00",
+      "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
       "runtime_kind": "static",
       "artifacts": [
         {
           "target": "any",
           "filename": "hya--core-agents-any.hyabundle",
-          "download_url": "v2/artifacts/hya--core-agents-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--core-agents-any.hyabundle",
           "sha256": "88a200400784c40f60e9b9790cb8b0a175b9e39b170a63fe7e3bffdbed5aa90e",
-          "size_bytes": 16908
+          "size_bytes": 16908,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya--core-agents-any.hyabundle.sigstore.json"
         }
       ]
     }

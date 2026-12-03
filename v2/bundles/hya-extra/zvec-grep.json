@@ -2,20 +2,21 @@
   "schema_version": 2,
   "id": "hya-extra/zvec-grep",
   "publisher": "hya-extra",
-  "trust_tier": "local",
+  "trust_tier": "official",
   "versions": [
     {
       "version": "0.1.0",
-      "published_at": "2026-12-02T21:15:45+00:00",
+      "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
       "runtime_kind": "static",
       "artifacts": [
         {
           "target": "any",
           "filename": "hya-extra--zvec-grep-any.hyabundle",
-          "download_url": "v2/artifacts/hya-extra--zvec-grep-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya-extra--zvec-grep-any.hyabundle",
           "sha256": "c9524e1eb56b4cbda2942b8f466f784b2cdd5e82a3303967bd18ea8386c9b1b1",
-          "size_bytes": 4126
+          "size_bytes": 4126,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya-extra--zvec-grep-any.hyabundle.sigstore.json"
         }
       ]
     }

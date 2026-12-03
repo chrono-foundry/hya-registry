@@ -2,20 +2,21 @@
   "schema_version": 2,
   "id": "hya-extra/token-summary",
   "publisher": "hya-extra",
-  "trust_tier": "local",
+  "trust_tier": "official",
   "versions": [
     {
       "version": "0.1.0",
-      "published_at": "2026-12-02T21:15:45+00:00",
+      "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
       "runtime_kind": "js",
       "artifacts": [
         {
           "target": "any",
           "filename": "hya-extra--token-summary-any.hyabundle",
-          "download_url": "v2/artifacts/hya-extra--token-summary-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya-extra--token-summary-any.hyabundle",
           "sha256": "eb51b5e3a2c4b8a98c4c7a91dd5dd016ba4f733a8fa5f93e49f8b2445a394437",
-          "size_bytes": 69198
+          "size_bytes": 69198,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.2.0/hya-extra--token-summary-any.hyabundle.sigstore.json"
         }
       ]
     }

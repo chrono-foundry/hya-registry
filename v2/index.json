@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T21:15:45+00:00",
+  "generated_at": "2026-12-03T20:35:51+00:00",
   "profiles": [
     "default",
     "minimal",
@@ -15,16 +15,18 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": true,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "tools"
       ],
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya-extra/disk-inspector",
@@ -33,7 +35,7 @@
       "summary": "",
       "runtime_kind": "js",
       "has_tui": true,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -49,7 +51,7 @@
       "summary": "",
       "runtime_kind": "js",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -65,7 +67,7 @@
       "summary": "",
       "runtime_kind": "js",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -81,7 +83,7 @@
       "summary": "",
       "runtime_kind": "js",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -97,7 +99,7 @@
       "summary": "",
       "runtime_kind": "static",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -113,7 +115,7 @@
       "summary": "",
       "runtime_kind": "js",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -129,7 +131,7 @@
       "summary": "",
       "runtime_kind": "static",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -145,7 +147,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": true,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "tools",
         "hooks",
@@ -156,9 +158,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/argus-example",
@@ -167,7 +171,7 @@
       "summary": "",
       "runtime_kind": "static",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -183,7 +187,7 @@
       "summary": "",
       "runtime_kind": "static",
       "has_tui": true,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -199,7 +203,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "drivers",
         "apis"
@@ -207,9 +211,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/coding-extras",
@@ -218,7 +224,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "tools",
         "hooks",
@@ -228,9 +234,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/compaction",
@@ -239,16 +247,18 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "rewriters"
       ],
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/core-agents",
@@ -257,7 +267,7 @@
       "summary": "",
       "runtime_kind": "static",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -273,7 +283,7 @@
       "summary": "",
       "runtime_kind": "static",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -289,7 +299,7 @@
       "summary": "",
       "runtime_kind": "static",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [],
       "latest_version": "0.1.0",
       "tags": [],
@@ -305,16 +315,18 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "hooks"
       ],
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/goal",
@@ -323,7 +335,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "services",
         "drivers"
@@ -331,9 +343,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/hashline",
@@ -342,16 +356,18 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "tools"
       ],
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/loop",
@@ -360,7 +376,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "services",
         "drivers"
@@ -368,9 +384,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/multi-agent",
@@ -379,7 +397,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": true,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "tools",
         "hooks",
@@ -389,9 +407,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/network",
@@ -400,7 +420,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "tools",
         "hooks",
@@ -409,9 +429,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/plan",
@@ -420,7 +442,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": true,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "tools",
         "hooks"
@@ -428,9 +450,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/provider-anthropic",
@@ -439,16 +463,18 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "providers"
       ],
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/provider-google",
@@ -457,16 +483,18 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "providers"
       ],
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/provider-grok",
@@ -475,16 +503,18 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "providers"
       ],
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/provider-openai",
@@ -493,16 +523,18 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "providers"
       ],
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/session-title",
@@ -511,7 +543,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "hooks",
         "services"
@@ -519,9 +551,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/workflow",
@@ -530,7 +564,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": true,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "tools",
         "services",
@@ -539,9 +573,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     },
     {
       "id": "hya/workspace-files",
@@ -550,7 +586,7 @@
       "summary": "",
       "runtime_kind": "native",
       "has_tui": false,
-      "trust_tier": "local",
+      "trust_tier": "official",
       "capabilities": [
         "apis",
         "hooks"
@@ -558,9 +594,11 @@
       "latest_version": "0.2.0",
       "tags": [],
       "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
         "x86_64-unknown-linux-gnu"
       ],
-      "supports_source_build": false
+      "supports_source_build": true
     }
   ]
 }
