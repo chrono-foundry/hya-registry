@@ -6,7 +6,7 @@
   "bundles": [
     "hya/provider-anthropic@0.2.0",
     "hya/provider-google@0.2.0",
-    "hya/provider-openai@0.2.0",
+    "hya/provider-openai@0.3.0",
     "hya/provider-grok@0.2.0"
   ]
 }

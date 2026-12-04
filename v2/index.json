@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T20:35:51+00:00",
+  "generated_at": "2026-12-04T01:46:45+00:00",
   "profiles": [
     "default",
     "minimal",
@@ -436,6 +436,26 @@
       "supports_source_build": true
     },
     {
+      "id": "hya/openai-oauth",
+      "publisher": "hya",
+      "name": "openai-oauth",
+      "summary": "",
+      "runtime_kind": "native",
+      "has_tui": false,
+      "trust_tier": "official",
+      "capabilities": [
+        "providers"
+      ],
+      "latest_version": "0.1.0",
+      "tags": [],
+      "supported_targets": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "supports_source_build": true
+    },
+    {
       "id": "hya/plan",
       "publisher": "hya",
       "name": "plan",
@@ -527,7 +547,7 @@
       "capabilities": [
         "providers"
       ],
-      "latest_version": "0.2.0",
+      "latest_version": "0.3.0",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
