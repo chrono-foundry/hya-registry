@@ -3,7 +3,7 @@
 This repository serves the Hya bundle catalog from
 `https://raw.githubusercontent.com/chrono-foundry/hya-registry/main`.
 Registry v2 describes Native ABI v3 and portable bundles. Its `default`
-profile pins 21 first-party packages.
+profile pins 22 first-party packages.
 
 ## Use and refresh the catalog
 
@@ -49,6 +49,10 @@ artifacts declare `abi_major: 3`, the Rust target triple, encoding, and
 interface requirements. Portable artifacts use target `any`. The advisory
 feed at `/v2/advisories.json` uses advisory schema version 1 and has an
 adjacent `.sigstore.json` proof.
+
+V2 profiles pin the members of their v1 profile plus the v2-only members in
+`V2_PROFILE_ADDITIONS` (`scripts/registry_metadata.py`). `hya/openai-oauth`
+joins `default`, `minimal` and `providers` there.
 
 Registry Schema v1, `/.well-known/hya-registry.json`, and all `/v1/**`
 routes are **deprecated**. Hya 0.53.0 through 0.55.x can continue using the

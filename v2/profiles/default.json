@@ -24,6 +24,7 @@
     "hya/provider-google@0.2.0",
     "hya/provider-openai@0.3.0",
     "hya/provider-grok@0.2.0",
-    "hya/direct-shell@0.2.0"
+    "hya/direct-shell@0.2.0",
+    "hya/openai-oauth@0.1.0"
   ]
 }
