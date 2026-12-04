@@ -15,6 +15,6 @@
     "hya/hashline@0.2.0",
     "hya/coding-extras@0.2.0",
     "hya/workspace-files@0.2.0",
-    "hya/openai-oauth@0.1.0"
+    "hya/openai-oauth@0.2.0"
   ]
 }
