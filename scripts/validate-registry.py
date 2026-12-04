@@ -270,7 +270,9 @@ def validate_catalog(protocol, *, allow_local=False):
         for spec in specs:
             validate_ref(name, spec)
         counts[name] = len(specs)
-    if not strict and (len(releases) != 31 or counts != dict(default=21, minimal=11, providers=4, tui=4)):
+    v1_bundles = set() if strict else {b["id"] for b in read(Path("v1/index.json"))["bundles"]}
+    if not strict and (not v1_bundles <= releases.keys()
+                       or counts != dict(default=21, minimal=11, providers=4, tui=4)):
         raise ValueError("v2 catalog is missing required bundles or profile members")
     profiles = ", ".join(f"{name}={counts[name]}" for name in PROFILES)
     print(f"/{root}/ OK: {len(releases)} bundles, {len(counts)} profiles ({profiles}), "
