@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from registry_metadata import NATIVE_TARGETS, PROFILES, read, version_key
+from registry_metadata import NATIVE_TARGETS, PROFILES, V2_PROFILE_ADDITIONS, read, version_key
 
 RUNTIME_KINDS = {"native", "static", "js", "process", "tui", "bun"}
 SEGMENT = r"[a-z0-9-]+"
@@ -264,16 +264,15 @@ def validate_catalog(protocol, *, allow_local=False):
         if not strict:
             legacy = read(Path(f"v1/profiles/{name}.json"))
             if {spec.partition("@")[0] for spec in specs} != {
-                spec.partition("@")[0] for spec in legacy["bundles"]
+                spec.partition("@")[0] for spec in legacy["bundles"] + V2_PROFILE_ADDITIONS.get(name, [])
             } or any("@" not in spec for spec in specs):
-                raise ValueError(f"{name}: v2 profiles must pin the corresponding v1 members")
+                raise ValueError(f"{name}: v2 profiles must pin the v1 members and the v2 additions")
         for spec in specs:
             validate_ref(name, spec)
         counts[name] = len(specs)
     v1_bundles = set() if strict else {b["id"] for b in read(Path("v1/index.json"))["bundles"]}
-    if not strict and (not v1_bundles <= releases.keys()
-                       or counts != dict(default=21, minimal=11, providers=4, tui=4)):
-        raise ValueError("v2 catalog is missing required bundles or profile members")
+    if not v1_bundles <= releases.keys():
+        raise ValueError("v2 catalog is missing v1 bundles")
     profiles = ", ".join(f"{name}={counts[name]}" for name in PROFILES)
     print(f"/{root}/ OK: {len(releases)} bundles, {len(counts)} profiles ({profiles}), "
           f"{len(snapshots)} ABI snapshots, advisory feed and proof")

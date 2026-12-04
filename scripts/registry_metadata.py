@@ -4,6 +4,8 @@ import re
 
 NATIVE_TARGETS = {"aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"}
 PROFILES = ("default", "minimal", "providers", "tui")
+# v2-only profile members; /v1/ stays byte-identical, so they are absent there.
+V2_PROFILE_ADDITIONS = {name: ["hya/openai-oauth"] for name in ("default", "minimal", "providers")}
 _NUM = r"(0|[1-9][0-9]*)"
 _LABEL = r"[0-9A-Za-z-]+"
 _SEMVER = re.compile(

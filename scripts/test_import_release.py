@@ -8,7 +8,7 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from registry_metadata import NATIVE_TARGETS, read, write
+from registry_metadata import NATIVE_TARGETS, V2_PROFILE_ADDITIONS, read, write
 
 SCRIPTS = Path(__file__).resolve().parent
 SPEC = spec_from_file_location("import_release", SCRIPTS / "import-release.py")
@@ -40,7 +40,10 @@ class ImportReleaseTest(unittest.TestCase):
         targets = {"x86_64-unknown-linux-gnu"} if local else NATIVE_TARGETS
         for target in sorted(targets | {"any"}):
             inventory = []
-            for entry in self.index["bundles"]:
+            v2_only = [dict(id=id_, name=id_.split("/")[1], runtime_kind="native", summary="",
+                            capabilities=["providers"], has_tui=False)
+                       for id_ in sorted({b for extra in V2_PROFILE_ADDITIONS.values() for b in extra})]
+            for entry in self.index["bundles"] + (v2_only if major == 3 else []):
                 kind = entry["runtime_kind"]
                 if (kind == "native") == (target == "any"):
                     continue
@@ -106,6 +109,7 @@ class ImportReleaseTest(unittest.TestCase):
         self.assertNotIn("abi_digest", archive)
         self.assertNotIn("sigstore_bundle_url", archive)
         self.assertIn("hya/multi-agent@0.2.0", read(Path("v2/profiles/default.json"))["bundles"])
+        self.assertIn("hya/openai-oauth@0.2.0", read(Path("v2/profiles/providers.json"))["bundles"])
 
     def test_v2_signed_import_replaces_local_preview_and_keeps_v1_byte_identical(self):
         IMPORTER.main(self.make_assets(3, "0.2.0", local=True), protocol=2, local=True)

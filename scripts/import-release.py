@@ -6,7 +6,7 @@ from hashlib import file_digest
 from pathlib import Path
 import re
 
-from registry_metadata import NATIVE_TARGETS, PROFILES, read, version_key, write
+from registry_metadata import NATIVE_TARGETS, PROFILES, V2_PROFILE_ADDITIONS, read, version_key, write
 
 REPO = "https://github.com/chrono-foundry/hya-bundles"
 HYA_REPO = "https://github.com/chrono-foundry/hya"
@@ -181,7 +181,7 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
             profile = read(Path(f"v1/profiles/{name}.json"))
             profile.update(schema_version=2, version="2.0.0", bundles=[
                 f'{spec.split("@", 1)[0]}@{index[spec.split("@", 1)[0]]["latest_version"]}'
-                for spec in profile["bundles"]
+                for spec in profile["bundles"] + V2_PROFILE_ADDITIONS.get(name, [])
             ])
             writes[root / "profiles" / f"{name}.json"] = profile
     for path, snapshot in snapshots:
