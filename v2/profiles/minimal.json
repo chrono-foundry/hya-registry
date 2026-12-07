@@ -8,7 +8,7 @@
     "hya/core-skills@0.1.0",
     "hya/core-commands@0.1.0",
     "hya/basic-tui-components@0.1.0",
-    "hya/provider-anthropic@0.2.0",
+    "hya/provider-anthropic@0.3.0",
     "hya/provider-google@0.2.0",
     "hya/provider-openai@0.3.0",
     "hya/provider-grok@0.2.0",

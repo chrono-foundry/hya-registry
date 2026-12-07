@@ -5,6 +5,22 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.3.0",
+      "published_at": "2026-12-07T23:39:54+00:00",
+      "requires": [],
+      "runtime_kind": "js",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--provider-anthropic-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.4.0/hya--provider-anthropic-any.hyabundle",
+          "sha256": "7cc1fbd8d4c84a02b8a948e77a6e0fa9e97be32e1b1888fec609aa5b733d96d1",
+          "size_bytes": 3175538,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.4.0/hya--provider-anthropic-any.hyabundle.sigstore.json"
+        }
+      ]
+    },
+    {
       "version": "0.2.0",
       "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],

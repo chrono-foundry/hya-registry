@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T04:59:04+00:00",
+  "generated_at": "2026-12-07T23:39:54+00:00",
   "profiles": [
     "default",
     "minimal",
@@ -481,20 +481,18 @@
       "publisher": "hya",
       "name": "provider-anthropic",
       "summary": "",
-      "runtime_kind": "native",
+      "runtime_kind": "js",
       "has_tui": false,
       "trust_tier": "official",
       "capabilities": [
         "providers"
       ],
-      "latest_version": "0.2.0",
+      "latest_version": "0.3.0",
       "tags": [],
       "supported_targets": [
-        "aarch64-apple-darwin",
-        "aarch64-unknown-linux-gnu",
-        "x86_64-unknown-linux-gnu"
+        "any"
       ],
-      "supports_source_build": true
+      "supports_source_build": false
     },
     {
       "id": "hya/provider-google",
