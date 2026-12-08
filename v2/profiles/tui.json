@@ -7,6 +7,6 @@
     "hya/core-agents@0.1.0",
     "hya/core-skills@0.1.0",
     "hya/core-commands@0.1.0",
-    "hya/basic-tui-components@0.1.0"
+    "hya/basic-tui-components@0.1.1"
   ]
 }

@@ -5,6 +5,22 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.1.1",
+      "published_at": "2026-12-08T02:44:56+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--basic-tui-components-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya--basic-tui-components-any.hyabundle",
+          "sha256": "80a25ad3e2a94e9c394d9bf8f674c165239eed6a8d3973eebd4ac8cc5d6c0c45",
+          "size_bytes": 100179,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya--basic-tui-components-any.hyabundle.sigstore.json"
+        }
+      ]
+    },
+    {
       "version": "0.1.0",
       "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
