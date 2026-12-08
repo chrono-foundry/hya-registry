@@ -25,10 +25,10 @@ The importer verifies release checksums and requires detached Sigstore
 proofs for all release archives. Signed imports require the portable
 inventory and native inventories for x86-64 Linux, ARM64 Linux, and ARM64
 macOS. A published bundle version names fixed bytes: re-importing identical
-artifacts changes nothing, and the importer rejects a release whose artifact
-for an already published version and target differs, so bump the bundle's
-version whenever its archive changes. The v3 source recipe can hold one SDK URL. It points to the x86-64
-Linux archive. For source builds on another target, set
+artifacts leaves the bundle manifests unchanged, and the importer rejects a
+release whose artifact for an already published version and target differs,
+so bump the bundle's version whenever its archive changes. The v3 source
+recipe can hold one SDK URL. It points to the x86-64 Linux archive. For source builds on another target, set
 `HYA_ABI_SDK_ARCHIVE` to the matching SDK from the same release.
 
 A local review build can generate catalog metadata with

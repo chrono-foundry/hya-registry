@@ -128,7 +128,7 @@ class ImportReleaseTest(unittest.TestCase):
         VALIDATOR.validate_catalog(1)
         VALIDATOR.validate_catalog(2)
 
-    def test_v2_reimport_is_idempotent_and_rejects_rebuilt_bytes(self):
+    def test_v2_reimport_keeps_manifests_and_rejects_rebuilt_bytes(self):
         assets = self.make_assets(3, "0.2.0")
         IMPORTER.main(assets, "v0.2.0", "c" * 40, protocol=2)
         bundles = contents(Path("v2/bundles"))
