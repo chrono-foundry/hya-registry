@@ -5,6 +5,49 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.2.1",
+      "published_at": "2026-12-08T02:44:56+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--direct-shell-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya--direct-shell-aarch64-apple-darwin.hyabundle",
+          "sha256": "38fd4c2060e6f50300e25abd0b66729af79915374d1af6f480f7b19048929aa0",
+          "size_bytes": 4545119,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya--direct-shell-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--direct-shell-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya--direct-shell-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "3248ca16bbc49bf07acc3f3f31fcc4185d9d6d22d304a9c4b43b278608b14b1d",
+          "size_bytes": 5075865,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya--direct-shell-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--direct-shell-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya--direct-shell-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "270765d10eb011aacf53b877626fdfc7ed192bbc4dfacc46b2b24fa2bcd24282",
+          "size_bytes": 5361556,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya--direct-shell-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "f1b2f36fd9734720088d0df74b6c073887431ffa",
+        "subdir": "bundles/builtin/direct-shell",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.1/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.2.0",
       "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
