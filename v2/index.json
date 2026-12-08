@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T02:44:56+00:00",
+  "generated_at": "2026-12-08T13:26:31+00:00",
   "profiles": [
     "default",
     "minimal",
@@ -231,7 +231,7 @@
         "services",
         "apis"
       ],
-      "latest_version": "0.2.1",
+      "latest_version": "0.2.2",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -360,7 +360,7 @@
       "capabilities": [
         "tools"
       ],
-      "latest_version": "0.2.1",
+      "latest_version": "0.2.2",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -404,7 +404,7 @@
         "services",
         "apis"
       ],
-      "latest_version": "0.2.1",
+      "latest_version": "0.2.2",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -505,7 +505,7 @@
       "capabilities": [
         "providers"
       ],
-      "latest_version": "0.2.1",
+      "latest_version": "0.2.2",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
