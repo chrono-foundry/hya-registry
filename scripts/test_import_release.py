@@ -34,8 +34,8 @@ class ImportReleaseTest(unittest.TestCase):
         self.legacy = contents(Path("v1"))
         self.discovery = contents(Path(".well-known"))
 
-    def make_assets(self, major, version, *, local=False):
-        assets = Path("assets-" + ("local" if local else str(major)) + "-" + version)
+    def make_assets(self, major, version, *, local=False, build=""):
+        assets = Path("assets-" + ("local" if local else str(major)) + "-" + version + build)
         assets.mkdir()
         targets = {"x86_64-unknown-linux-gnu"} if local else NATIVE_TARGETS
         for target in sorted(targets | {"any"}):
@@ -48,7 +48,7 @@ class ImportReleaseTest(unittest.TestCase):
                 if (kind == "native") == (target == "any"):
                     continue
                 filename = f'{entry["id"].replace("/", "--")}-{target}.hyabundle'
-                (assets / filename).write_bytes(f"fixture: {version} {filename}".encode())
+                (assets / filename).write_bytes(f"fixture: {version}{build} {filename}".encode())
                 if not local:
                     (assets / f"{filename}.sigstore.json").write_text("detached proof fixture")
                 row = dict(id=entry["id"], summary=entry["summary"], version=version,
@@ -78,12 +78,11 @@ class ImportReleaseTest(unittest.TestCase):
         ))
         return assets
 
-    def test_v1_reimport_deduplicates_and_new_release_preserves_published_versions(self):
-        same = self.make_assets(2, "0.1.0")
-        IMPORTER.main(same, "v0.1.0", "a" * 40)
-        for path, data in self.legacy.items():
-            if path != Path("index.json"):
-                self.assertEqual((Path("v1") / path).read_bytes(), data, path)
+    def test_v1_rebuilt_published_version_is_rejected_and_new_release_preserves_history(self):
+        rebuilt = self.make_assets(2, "0.1.0")
+        with self.assertRaisesRegex(ValueError, "differs from the published one"):
+            IMPORTER.main(rebuilt, "v0.1.0", "a" * 40)
+        self.assertEqual(contents(Path("v1")), self.legacy)
 
         newer = self.make_assets(2, "0.1.1")
         IMPORTER.main(newer, "v0.1.1", "b" * 40)
@@ -129,6 +128,18 @@ class ImportReleaseTest(unittest.TestCase):
         VALIDATOR.validate_catalog(1)
         VALIDATOR.validate_catalog(2)
 
+    def test_v2_reimport_is_idempotent_and_rejects_rebuilt_bytes(self):
+        assets = self.make_assets(3, "0.2.0")
+        IMPORTER.main(assets, "v0.2.0", "c" * 40, protocol=2)
+        bundles = contents(Path("v2/bundles"))
+        IMPORTER.main(assets, "v0.2.0", "c" * 40, protocol=2)
+        self.assertEqual(contents(Path("v2/bundles")), bundles)
+        published = contents(Path("v2"))
+        rebuilt = self.make_assets(3, "0.2.0", build="+rebuilt")
+        with self.assertRaisesRegex(ValueError, r"@0\.2\.0: .+ differs from the published one"):
+            IMPORTER.main(rebuilt, "v0.2.1", "d" * 40, protocol=2)
+        self.assertEqual(contents(Path("v2")), published)
+
     def test_validator_blocks_local_preview_by_default_and_allows_explicit_opt_in(self):
         IMPORTER.main(self.make_assets(3, "0.2.0", local=True), protocol=2, local=True)
         shutil.copy2("v1/advisories.json", "v2/advisories.json")
@@ -137,9 +148,9 @@ class ImportReleaseTest(unittest.TestCase):
             VALIDATOR.validate_catalog(2)
         VALIDATOR.validate_catalog(2, allow_local=True)
 
-    def test_v1_reimport_merges_explicit_hya_version_into_existing_snapshot(self):
-        assets = self.make_assets(2, "0.1.0")
-        IMPORTER.main(assets, "v0.1.0", "a" * 40, hya_versions=("0.55.9",))
+    def test_v1_import_merges_explicit_hya_version_into_existing_snapshot(self):
+        assets = self.make_assets(2, "0.1.1")
+        IMPORTER.main(assets, "v0.1.1", "a" * 40, hya_versions=("0.55.9",))
         legacy = read(Path("v1/bundles/hya/multi-agent.json"))
         for artifact in legacy["versions"][0]["artifacts"]:
             snapshot = read(Path("v1/abi") / (artifact["abi_digest"] + ".json"))

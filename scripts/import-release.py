@@ -160,10 +160,18 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
             if previous is None:
                 manifest["versions"].append(release)
             else:
-                keys = {(a["target"], a.get("abi_digest")) for a in previous["artifacts"]}
-                previous["artifacts"].extend(
-                    a for a in artifacts if (a["target"], a.get("abi_digest")) not in keys
-                )
+                # A version names immutable bytes; different bytes need a new version.
+                published = {(a["target"], a.get("abi_digest")): a["sha256"]
+                             for a in previous["artifacts"]}
+                for a in artifacts:
+                    sha = published.get((a["target"], a.get("abi_digest")))
+                    if sha is None:
+                        previous["artifacts"].append(a)
+                    elif sha != a["sha256"]:
+                        raise ValueError(
+                            f'{bundle_id}@{version}: {a["target"]} artifact differs from the '
+                            "published one; bump the bundle version"
+                        )
         manifest["versions"].sort(key=lambda r: version_key(r["version"]), reverse=True)
         writes[path] = manifest
         latest = manifest["versions"][0]
