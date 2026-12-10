@@ -6,6 +6,9 @@ NATIVE_TARGETS = {"aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-u
 PROFILES = ("default", "minimal", "providers", "tui")
 # v2-only profile members; /v1/ stays byte-identical, so they are absent there.
 V2_PROFILE_ADDITIONS = {name: ["hya/openai-oauth"] for name in ("default", "minimal", "providers")}
+# v1 profile members that v2 profiles leave out. They stay in the v2 catalog,
+# so `hya bundle install <id>` still installs them.
+V2_PROFILE_REMOVALS = {name: ["hya/hashline"] for name in ("default", "minimal")}
 _NUM = r"(0|[1-9][0-9]*)"
 _LABEL = r"[0-9A-Za-z-]+"
 _SEMVER = re.compile(
