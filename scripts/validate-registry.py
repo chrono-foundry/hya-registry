@@ -8,7 +8,9 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from registry_metadata import NATIVE_TARGETS, PROFILES, V2_PROFILE_ADDITIONS, read, version_key
+from registry_metadata import (
+    NATIVE_TARGETS, PROFILES, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS, read, version_key,
+)
 
 RUNTIME_KINDS = {"native", "static", "js", "process", "tui", "bun"}
 SEGMENT = r"[a-z0-9-]+"
@@ -265,8 +267,11 @@ def validate_catalog(protocol, *, allow_local=False):
             legacy = read(Path(f"v1/profiles/{name}.json"))
             if {spec.partition("@")[0] for spec in specs} != {
                 spec.partition("@")[0] for spec in legacy["bundles"] + V2_PROFILE_ADDITIONS.get(name, [])
-            } or any("@" not in spec for spec in specs):
-                raise ValueError(f"{name}: v2 profiles must pin the v1 members and the v2 additions")
+            } - set(V2_PROFILE_REMOVALS.get(name, [])) or any("@" not in spec for spec in specs):
+                raise ValueError(
+                    f"{name}: v2 profiles must pin the v1 members and the v2 additions, "
+                    "less the v2 removals"
+                )
         for spec in specs:
             validate_ref(name, spec)
         counts[name] = len(specs)

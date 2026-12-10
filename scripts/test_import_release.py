@@ -8,7 +8,7 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from registry_metadata import NATIVE_TARGETS, V2_PROFILE_ADDITIONS, read, write
+from registry_metadata import NATIVE_TARGETS, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS, read, write
 
 SCRIPTS = Path(__file__).resolve().parent
 SPEC = spec_from_file_location("import_release", SCRIPTS / "import-release.py")
@@ -109,6 +109,13 @@ class ImportReleaseTest(unittest.TestCase):
         self.assertNotIn("sigstore_bundle_url", archive)
         self.assertIn("hya/multi-agent@0.2.0", read(Path("v2/profiles/default.json"))["bundles"])
         self.assertIn("hya/openai-oauth@0.2.0", read(Path("v2/profiles/providers.json"))["bundles"])
+        ids = lambda path: {spec.split("@", 1)[0] for spec in read(path)["bundles"]}
+        for name, removed in V2_PROFILE_REMOVALS.items():
+            # Left out of the v2 profile, still in the v1 profile and the v2 catalog.
+            self.assertFalse(set(removed) & ids(Path(f"v2/profiles/{name}.json")), name)
+            self.assertLessEqual(set(removed), ids(Path(f"v1/profiles/{name}.json")), name)
+            for id_ in removed:
+                self.assertTrue(Path(f"v2/bundles/{id_}.json").exists(), id_)
 
     def test_v2_signed_import_replaces_local_preview_and_keeps_v1_byte_identical(self):
         IMPORTER.main(self.make_assets(3, "0.2.0", local=True), protocol=2, local=True)

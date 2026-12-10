@@ -12,7 +12,6 @@
     "hya/provider-google@0.2.2",
     "hya/provider-openai@0.3.1",
     "hya/provider-grok@0.2.1",
-    "hya/hashline@0.2.2",
     "hya/coding-extras@0.2.2",
     "hya/workspace-files@0.2.1",
     "hya/openai-oauth@0.2.1"
