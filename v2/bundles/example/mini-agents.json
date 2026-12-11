@@ -5,6 +5,121 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.2.2",
+      "published_at": "2026-12-11T03:40:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "example--mini-agents-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/example--mini-agents-aarch64-apple-darwin.hyabundle",
+          "sha256": "79be4ae1a98a2fb70e26402ddf9dc5d2e1c9dfc98311b6e021f34f12a2afdc33",
+          "size_bytes": 13095470,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/example--mini-agents-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "example--mini-agents-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/example--mini-agents-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "1c1b3c1455136155d28d26a084380dc6b3f310727a1ff1e0a808a13197cdaaa4",
+          "size_bytes": 11184088,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/example--mini-agents-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "example--mini-agents-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/example--mini-agents-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "b2cc4b31d259ec8b0f54ad0cbbdffa1cdf451ce0ffc1dba6461dd8fb7a84f5af",
+          "size_bytes": 10390307,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/example--mini-agents-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "ab01e7a966d60dd7f5b8394970f8ebe48680f4e3",
+        "subdir": "bundles/examples/mini-agents",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "required_interfaces": [
+          {
+            "interface_id": 1,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 3,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 6,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 13,
+            "min_revision": 1
+          }
+        ],
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.2.1",
       "published_at": "2026-12-08T02:44:56+00:00",
       "requires": [],

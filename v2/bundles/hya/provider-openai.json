@@ -5,6 +5,49 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.3.2",
+      "published_at": "2026-12-11T03:40:45+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--provider-openai-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/hya--provider-openai-aarch64-apple-darwin.hyabundle",
+          "sha256": "924047c5f5d39cd5205a7b0cb38585a92011bdbf4c18f3b6b36b788c8cc833e2",
+          "size_bytes": 7652981,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/hya--provider-openai-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--provider-openai-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/hya--provider-openai-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "fbb0376e060fd7e12f819a668e0cd5e24619337e0cf239b3c1b683a3a9180386",
+          "size_bytes": 7464946,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/hya--provider-openai-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--provider-openai-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/hya--provider-openai-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "a416a07b12a858143b0703f8505dad7bd7601284e596c5958124cf1dedef473a",
+          "size_bytes": 6225981,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/hya--provider-openai-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "ab01e7a966d60dd7f5b8394970f8ebe48680f4e3",
+        "subdir": "bundles/builtin/provider-openai",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.4/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.3.1",
       "published_at": "2026-12-08T02:44:56+00:00",
       "requires": [],
