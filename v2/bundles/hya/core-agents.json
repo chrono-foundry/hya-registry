@@ -5,6 +5,22 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.1.1",
+      "published_at": "2026-12-12T00:45:34+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--core-agents-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya--core-agents-any.hyabundle",
+          "sha256": "60f2da00b097d1cb45495214cbc6d51622ec90cf1117ccd3fdbaa8c2aef57933",
+          "size_bytes": 18578,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya--core-agents-any.hyabundle.sigstore.json"
+        }
+      ]
+    },
+    {
       "version": "0.1.0",
       "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
