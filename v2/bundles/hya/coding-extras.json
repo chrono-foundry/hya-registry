@@ -5,6 +5,121 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.2.4",
+      "published_at": "2026-12-12T00:45:34+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--coding-extras-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya--coding-extras-aarch64-apple-darwin.hyabundle",
+          "sha256": "e814471fbe56a37f4ef1a16e477e8b10a313d3f742650a2571cd07ff1587fd41",
+          "size_bytes": 18422179,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya--coding-extras-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--coding-extras-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya--coding-extras-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "501cb338f588c261bc01ed8c8ca9520a4097337dcfad1cc1148a5f53a1ee4b6f",
+          "size_bytes": 15241598,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya--coding-extras-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--coding-extras-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya--coding-extras-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "3332aad894672b5ac721d9b1bbc42a5b107d2cabfd146d8603bb904345ed0066",
+          "size_bytes": 15116513,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya--coding-extras-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "8bb17b4323c42613379826b7e3093ef311c57372",
+        "subdir": "bundles/builtin/coding-extras",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "required_interfaces": [
+          {
+            "interface_id": 1,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 3,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 6,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 13,
+            "min_revision": 1
+          }
+        ],
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.6/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.2.3",
       "published_at": "2026-12-11T04:16:10+00:00",
       "requires": [],

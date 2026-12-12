@@ -4,16 +4,16 @@
   "version": "2.0.0",
   "description": "Lightweight coding setup",
   "bundles": [
-    "hya/core-agents@0.1.0",
+    "hya/core-agents@0.1.1",
     "hya/core-skills@0.1.0",
     "hya/core-commands@0.1.0",
     "hya/basic-tui-components@0.1.1",
-    "hya/provider-anthropic@0.4.0",
-    "hya/provider-google@0.2.3",
-    "hya/provider-openai@0.3.2",
-    "hya/provider-grok@0.2.2",
-    "hya/coding-extras@0.2.3",
-    "hya/workspace-files@0.2.2",
-    "hya/openai-oauth@0.2.2"
+    "hya/provider-anthropic@0.4.2",
+    "hya/provider-google@0.2.4",
+    "hya/provider-openai@0.3.3",
+    "hya/provider-grok@0.2.3",
+    "hya/coding-extras@0.2.4",
+    "hya/workspace-files@0.2.3",
+    "hya/openai-oauth@0.2.3"
   ]
 }

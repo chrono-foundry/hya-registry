@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T04:16:10+00:00",
+  "generated_at": "2026-12-12T00:45:34+00:00",
   "profiles": [
     "default",
     "minimal",
@@ -19,7 +19,7 @@
       "capabilities": [
         "tools"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -155,7 +155,7 @@
         "schemas",
         "apis"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -208,7 +208,7 @@
         "drivers",
         "apis"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -231,7 +231,7 @@
         "services",
         "apis"
       ],
-      "latest_version": "0.2.3",
+      "latest_version": "0.2.4",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -251,7 +251,7 @@
       "capabilities": [
         "rewriters"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -269,7 +269,7 @@
       "has_tui": false,
       "trust_tier": "official",
       "capabilities": [],
-      "latest_version": "0.1.0",
+      "latest_version": "0.1.1",
       "tags": [],
       "supported_targets": [
         "any"
@@ -319,7 +319,7 @@
       "capabilities": [
         "hooks"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -340,7 +340,7 @@
         "services",
         "drivers"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -360,7 +360,7 @@
       "capabilities": [
         "tools"
       ],
-      "latest_version": "0.2.3",
+      "latest_version": "0.2.4",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -381,7 +381,7 @@
         "services",
         "drivers"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -404,7 +404,7 @@
         "services",
         "apis"
       ],
-      "latest_version": "0.2.3",
+      "latest_version": "0.2.4",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -426,7 +426,7 @@
         "hooks",
         "services"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -446,7 +446,7 @@
       "capabilities": [
         "providers"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -467,7 +467,7 @@
         "tools",
         "hooks"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -487,7 +487,7 @@
       "capabilities": [
         "providers"
       ],
-      "latest_version": "0.4.0",
+      "latest_version": "0.4.2",
       "tags": [],
       "supported_targets": [
         "any"
@@ -505,7 +505,7 @@
       "capabilities": [
         "providers"
       ],
-      "latest_version": "0.2.3",
+      "latest_version": "0.2.4",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -525,7 +525,7 @@
       "capabilities": [
         "providers"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -545,7 +545,7 @@
       "capabilities": [
         "providers"
       ],
-      "latest_version": "0.3.2",
+      "latest_version": "0.3.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -566,7 +566,7 @@
         "hooks",
         "services"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -588,7 +588,7 @@
         "services",
         "apis"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
@@ -609,7 +609,7 @@
         "apis",
         "hooks"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.2.3",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
