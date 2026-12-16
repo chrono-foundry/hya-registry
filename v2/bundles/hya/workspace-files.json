@@ -5,6 +5,89 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.2.4",
+      "published_at": "2026-12-16T15:26:53+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--workspace-files-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.7/hya--workspace-files-aarch64-apple-darwin.hyabundle",
+          "sha256": "91eb2cc2a9dd3c4ffab4e8559622a360ba119b6f18751444286caed9e2065f0e",
+          "size_bytes": 17932533,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.7/hya--workspace-files-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--workspace-files-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.7/hya--workspace-files-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "e56253e9a4326186e9bfe048235a989864bf832df8e4b77b1ba74af336e05927",
+          "size_bytes": 15711399,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.7/hya--workspace-files-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--workspace-files-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.7/hya--workspace-files-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "c583436342826dbe6879593bb9cf2dbe4eb79bf8a28f41dd76aa2bdd9061335c",
+          "size_bytes": 15472426,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.7/hya--workspace-files-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 6,
+              "min_revision": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "a5dbe84777f8fdc6d229f9e7a9e06224d794399a",
+        "subdir": "bundles/builtin/workspace-files",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "required_interfaces": [
+          {
+            "interface_id": 1,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 6,
+            "min_revision": 1
+          }
+        ],
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.7/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.2.3",
       "published_at": "2026-12-12T00:45:34+00:00",
       "requires": [],

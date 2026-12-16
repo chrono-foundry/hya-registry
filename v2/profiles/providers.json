@@ -5,9 +5,9 @@
   "description": "Model providers",
   "bundles": [
     "hya/provider-anthropic@0.4.2",
-    "hya/provider-google@0.2.4",
-    "hya/provider-openai@0.3.3",
-    "hya/provider-grok@0.2.3",
-    "hya/openai-oauth@0.2.3"
+    "hya/provider-google@0.2.5",
+    "hya/provider-openai@0.3.4",
+    "hya/provider-grok@0.2.4",
+    "hya/openai-oauth@0.2.4"
   ]
 }
