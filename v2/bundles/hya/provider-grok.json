@@ -5,6 +5,73 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.2.5",
+      "published_at": "2026-12-18T02:04:08+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--provider-grok-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--provider-grok-aarch64-apple-darwin.hyabundle",
+          "sha256": "f8d5582f73b7439ef2d89fba4b36d0b23e0f2e96a2a0764917d195c77fcbb726",
+          "size_bytes": 14528560,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--provider-grok-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 203,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--provider-grok-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--provider-grok-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "0ba0772d1315eb0a1d40e52e4997c66a2d6c3f9cd9a4c313f8459b621af9e59e",
+          "size_bytes": 12339850,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--provider-grok-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 203,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--provider-grok-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--provider-grok-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "45b873609826ffdf5debd2d27a569d3d9baeca28bcaa356b2774905ea0af13b9",
+          "size_bytes": 11755229,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--provider-grok-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 203,
+              "min_revision": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "e405d5939b9ea44776892b7f7a35d1bc1edf1e9f",
+        "subdir": "bundles/builtin/provider-grok",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "required_interfaces": [
+          {
+            "interface_id": 203,
+            "min_revision": 1
+          }
+        ],
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.2.4",
       "published_at": "2026-12-16T15:26:53+00:00",
       "requires": [],
