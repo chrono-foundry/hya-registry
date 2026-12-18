@@ -149,6 +149,14 @@ class ImportReleaseTest(unittest.TestCase):
             IMPORTER.main(rebuilt, "v0.2.1", "d" * 40, protocol=2)
         self.assertEqual(contents(Path("v2")), published)
 
+    def test_v2_rejects_unpublishable_sdk_versions_before_writing(self):
+        for index, sdk in enumerate(("1.0.0-rc.1", "1.0.0+build", "01.0.0", 1)):
+            with self.subTest(sdk=sdk):
+                assets = self.make_assets(3, f"0.2.{index}", sdk_version=sdk)
+                with self.assertRaisesRegex(ValueError, "canonical SDK"):
+                    IMPORTER.main(assets, f"v0.2.{index}", "c" * 40, protocol=2)
+                self.assertFalse(Path("v2").exists())
+
     def test_v2_signed_import_with_sdk_version_uses_independent_release_urls(self):
         assets = self.make_assets(3, "0.2.0", sdk_version="1.0.0")
         IMPORTER.main(assets, "v0.2.0", "c" * 40, protocol=2)
@@ -169,6 +177,9 @@ class ImportReleaseTest(unittest.TestCase):
         VALIDATOR.validate_catalog(2)
         path = Path("v2/bundles/hya/multi-agent.json")
         document = read(path)
+        path.write_text(path.read_text().replace("1.0.0", "1.0.0-rc.1"))
+        with self.assertRaisesRegex(ValueError, "canonical SDK"):
+            VALIDATOR.validate_catalog(2)
         document["versions"][0]["source"]["compatible_abi_sdk"] = (
             f"{base}/hya-abi-v3-sdk-1.0.0-aarch64-apple-darwin.tar.gz"
         )

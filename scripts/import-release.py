@@ -8,7 +8,7 @@ import re
 
 from registry_metadata import (
     NATIVE_TARGETS, PROFILES, SDK_FALLBACK_TARGET, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS,
-    read, sdk_url, sdk_url_template, version_key, write,
+    check_sdk_version, read, sdk_url, sdk_url_template, version_key, write,
 )
 
 REPO = "https://github.com/chrono-foundry/hya-bundles"
@@ -111,9 +111,7 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
         version_key(version)
         sdk_version = row.get("sdk_version")
         if sdk_version is not None:
-            if type(sdk_version) is not str:
-                raise ValueError(f"{bundle_id}: sdk_version must be a string")
-            version_key(sdk_version)
+            check_sdk_version(sdk_version)
         kind = row["runtime_kind"]
         native = kind == "native"
         major = row.get("abi_version", 2 if native and protocol == 1 else None)

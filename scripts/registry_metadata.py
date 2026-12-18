@@ -35,6 +35,12 @@ def version_key(value):
     return core, pre is None, tuple(identifiers), build or ""
 
 
+def check_sdk_version(version):
+    # The independent SDK publisher never creates prerelease or build tags.
+    if not isinstance(version, str) or not re.fullmatch(rf"{_NUM}\.{_NUM}\.{_NUM}", version):
+        raise ValueError(f"expected canonical SDK X.Y.Z, got {version!r}")
+
+
 def sdk_url_template(version):
     """Canonical independent-SDK archive URL template for a released version."""
     return (
