@@ -3,6 +3,8 @@ import json
 import re
 
 NATIVE_TARGETS = {"aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"}
+SDK_REPO = "https://github.com/chrono-foundry/hya"
+SDK_FALLBACK_TARGET = "x86_64-unknown-linux-gnu"
 PROFILES = ("default", "minimal", "providers", "tui")
 # v2-only profile members; /v1/ stays byte-identical, so they are absent there.
 V2_PROFILE_ADDITIONS = {name: ["hya/openai-oauth"] for name in ("default", "minimal", "providers")}
@@ -31,6 +33,18 @@ def version_key(value):
         else:
             identifiers.append((1, label))
     return core, pre is None, tuple(identifiers), build or ""
+
+
+def sdk_url_template(version):
+    """Canonical independent-SDK archive URL template for a released version."""
+    return (
+        f"{SDK_REPO}/releases/download/sdk-v{version}/"
+        f"hya-abi-v3-sdk-{version}-{{target}}.tar.gz"
+    )
+
+
+def sdk_url(version, target):
+    return sdk_url_template(version).replace("{target}", target)
 
 
 def read(path):

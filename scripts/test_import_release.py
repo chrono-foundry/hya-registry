@@ -34,7 +34,7 @@ class ImportReleaseTest(unittest.TestCase):
         self.legacy = contents(Path("v1"))
         self.discovery = contents(Path(".well-known"))
 
-    def make_assets(self, major, version, *, local=False, build=""):
+    def make_assets(self, major, version, *, local=False, build="", sdk_version=None):
         assets = Path("assets-" + ("local" if local else str(major)) + "-" + version + build)
         assets.mkdir()
         targets = {"x86_64-unknown-linux-gnu"} if local else NATIVE_TARGETS
@@ -61,6 +61,8 @@ class ImportReleaseTest(unittest.TestCase):
                         row.update(encoding="protobuf", required_interfaces=[
                             dict(interface_id=1, min_revision=1)
                         ], optional_interfaces=[])
+                        if sdk_version is not None:
+                            row["sdk_version"] = sdk_version
                 inventory.append(row)
             write(assets / f"inventory-{target}.json", inventory)
             if major == 2 and target != "any":
@@ -69,7 +71,7 @@ class ImportReleaseTest(unittest.TestCase):
                 abi = read(Path("v1/abi") / (artifact["abi_digest"] + ".json"))
                 write(assets / f"abi-manifest-{target}.json", abi)
                 (assets / f'hya-abi-sdk-{abi["abi_id"]}.tar.gz').write_bytes(b"SDK fixture")
-        if major == 3 and not local:
+        if major == 3 and not local and sdk_version is None:
             for target in targets:
                 (assets / f"hya-abi-v3-sdk-0.1.0-{target}.tar.gz").write_bytes(b"SDK v3 fixture")
         files = contents(assets)
@@ -146,6 +148,33 @@ class ImportReleaseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"@0\.2\.0: .+ differs from the published one"):
             IMPORTER.main(rebuilt, "v0.2.1", "d" * 40, protocol=2)
         self.assertEqual(contents(Path("v2")), published)
+
+    def test_v2_signed_import_with_sdk_version_uses_independent_release_urls(self):
+        assets = self.make_assets(3, "0.2.0", sdk_version="1.0.0")
+        IMPORTER.main(assets, "v0.2.0", "c" * 40, protocol=2)
+        bundle = read(Path("v2/bundles/hya/multi-agent.json"))
+        source = bundle["versions"][0]["source"]
+        base = "https://github.com/chrono-foundry/hya/releases/download/sdk-v1.0.0"
+        self.assertEqual(source["sdk_version"], "1.0.0")
+        self.assertEqual(
+            source["abi_sdk_url_template"],
+            f"{base}/hya-abi-v3-sdk-1.0.0-{{target}}.tar.gz",
+        )
+        self.assertEqual(
+            source["compatible_abi_sdk"],
+            f"{base}/hya-abi-v3-sdk-1.0.0-x86_64-unknown-linux-gnu.tar.gz",
+        )
+        shutil.copy2("v1/advisories.json", "v2/advisories.json")
+        shutil.copy2("v1/advisories.json.sigstore.json", "v2/advisories.json.sigstore.json")
+        VALIDATOR.validate_catalog(2)
+        path = Path("v2/bundles/hya/multi-agent.json")
+        document = read(path)
+        document["versions"][0]["source"]["compatible_abi_sdk"] = (
+            f"{base}/hya-abi-v3-sdk-1.0.0-aarch64-apple-darwin.tar.gz"
+        )
+        write(path, document)
+        with self.assertRaisesRegex(ValueError, "invalid compatible ABI SDK fallback URL"):
+            VALIDATOR.validate_catalog(2)
 
     def test_validator_blocks_local_preview_by_default_and_allows_explicit_opt_in(self):
         IMPORTER.main(self.make_assets(3, "0.2.0", local=True), protocol=2, local=True)

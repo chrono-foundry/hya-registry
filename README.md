@@ -58,8 +58,8 @@ V2 profiles pin the members of their v1 profile plus the v2-only members in
 (`scripts/registry_metadata.py`). `hya/openai-oauth` joins `default`,
 `minimal` and `providers` there. `hya/hashline` leaves `default` and `minimal`,
 so a profile install keeps the standard `read`, `write`, `edit` and `grep`
-tools. It stays in the v2 catalog: `hya bundle install hya/hashline` still
-installs it. The v1 profiles are unchanged.
+tools. `hya/hashline` is temporarily deprecated and disabled in the new host.
+Historical entries remain available for older clients. The v1 profiles are unchanged.
 
 Registry Schema v1, `/.well-known/hya-registry.json`, and all `/v1/**`
 routes are **deprecated**. Hya 0.53.0 through 0.55.x can continue using the
