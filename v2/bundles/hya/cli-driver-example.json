@@ -5,6 +5,49 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.2.5",
+      "published_at": "2026-12-18T02:04:08+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--cli-driver-example-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--cli-driver-example-aarch64-apple-darwin.hyabundle",
+          "sha256": "5447f75716d27899e8aea79da6b4d308c3eb8e2a3e3dd684715fcae049a35eea",
+          "size_bytes": 4028111,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--cli-driver-example-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--cli-driver-example-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--cli-driver-example-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "ba5ffe27490485b12c29c23f7d7cf5ff64d3070e4f4cbfaa2038485b5874c08d",
+          "size_bytes": 4798853,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--cli-driver-example-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--cli-driver-example-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--cli-driver-example-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "d3f9ea852fcd0247e879207ce2f36dce836a0b1bee093a735f30313d981f7c0d",
+          "size_bytes": 3268875,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya--cli-driver-example-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3
+        }
+      ],
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "e405d5939b9ea44776892b7f7a35d1bc1edf1e9f",
+        "subdir": "bundles/examples/cli-driver-example",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.5.9/hya-abi-v3-sdk-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.2.4",
       "published_at": "2026-12-16T15:26:53+00:00",
       "requires": [],
