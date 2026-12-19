@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 
 from registry_metadata import (
-    NATIVE_TARGETS, PROFILES, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS, read, version_key, write,
+    NATIVE_TARGETS, PROFILES, SDK_FALLBACK_TARGET, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS,
+    check_sdk_version, read, sdk_url, sdk_url_template, version_key, write,
 )
 
 REPO = "https://github.com/chrono-foundry/hya-bundles"
@@ -89,13 +90,11 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
             or (not local and native_targets != NATIVE_TARGETS)):
         raise ValueError("expected a portable inventory and the release target inventories")
 
+    legacy_sdks = []
     if protocol == 2 and not local:
-        sdks = [name for name in checksums if re.fullmatch(
+        legacy_sdks = [name for name in checksums if re.fullmatch(
             r"hya-abi-v3-sdk-.+-x86_64-unknown-linux-gnu\.tar\.gz", name
         )]
-        if len(sdks) != 1:
-            raise ValueError("expected one x86_64-unknown-linux-gnu ABI v3 SDK archive")
-        sdk, = sdks
 
     snapshots = import_snapshots(root, assets, checksums, native_targets, download,
                                  hya_versions) if protocol == 1 else []
@@ -110,6 +109,9 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
         row = entries[0][1]
         version = row["version"]
         version_key(version)
+        sdk_version = row.get("sdk_version")
+        if sdk_version is not None:
+            check_sdk_version(sdk_version)
         kind = row["runtime_kind"]
         native = kind == "native"
         major = row.get("abi_version", 2 if native and protocol == 1 else None)
@@ -145,7 +147,19 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
             source = dict(git_url=f"{REPO}.git", commit=commit, subdir=row["subdir"],
                           crate_dir=row["crate_dir"], abi_version=major, **compatibility)
             if major == 3:
-                source["compatible_abi_sdk"] = f"{download}/{sdk}"
+                if sdk_version is not None:
+                    source.update(
+                        sdk_version=sdk_version,
+                        abi_sdk_url_template=sdk_url_template(sdk_version),
+                        compatible_abi_sdk=sdk_url(sdk_version, SDK_FALLBACK_TARGET),
+                    )
+                else:
+                    if len(legacy_sdks) != 1:
+                        raise ValueError(
+                            "expected one x86_64-unknown-linux-gnu ABI v3 SDK archive"
+                        )
+                    legacy_sdk, = legacy_sdks
+                    source["compatible_abi_sdk"] = f"{download}/{legacy_sdk}"
             release["source"] = source
 
         path = root / "bundles" / f"{bundle_id}.json"

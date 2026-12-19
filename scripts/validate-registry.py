@@ -9,7 +9,8 @@ import re
 from urllib.parse import urlsplit
 
 from registry_metadata import (
-    NATIVE_TARGETS, PROFILES, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS, read, version_key,
+    NATIVE_TARGETS, PROFILES, SDK_FALLBACK_TARGET, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS,
+    check_sdk_version, read, sdk_url, sdk_url_template, version_key,
 )
 
 RUNTIME_KINDS = {"native", "static", "js", "process", "tui", "bun"}
@@ -182,8 +183,11 @@ def validate_catalog(protocol, *, allow_local=False):
             source = release.get("source")
             major = 2 if strict else 3
             if source is not None:
+                optional = dict(subdir=str, compatible_abi_sdk=str)
+                if protocol == 2:
+                    optional.update(sdk_version=str, abi_sdk_url_template=str)
                 fields(source, dict(git_url=str, commit=str, crate_dir=str, abi_version=int),
-                       optional=dict(subdir=str, compatible_abi_sdk=str), strict=strict)
+                       optional=optional, strict=strict)
                 if kind != "native" or source["abi_version"] != major or not re.fullmatch(
                     "[0-9a-f]{40}", source["commit"]
                 ):
@@ -192,6 +196,17 @@ def validate_catalog(protocol, *, allow_local=False):
                     interfaces(source)
                     if not source.get("compatible_abi_sdk"):
                         raise ValueError(f"{bundle_id}: ABI v3 source recipe requires an SDK URL")
+                    sdk_version = source.get("sdk_version")
+                    template = source.get("abi_sdk_url_template")
+                    if sdk_version is not None:
+                        check_sdk_version(sdk_version)
+                        if template != sdk_url_template(sdk_version):
+                            raise ValueError(f"{bundle_id}: invalid ABI SDK URL template")
+                        if source["compatible_abi_sdk"] != sdk_url(sdk_version,
+                                                                 SDK_FALLBACK_TARGET):
+                            raise ValueError(f"{bundle_id}: invalid compatible ABI SDK fallback URL")
+                    elif template is not None:
+                        raise ValueError(f"{bundle_id}: ABI SDK URL template requires sdk_version")
             artifact_keys = set()
             for artifact in release["artifacts"]:
                 required = dict(target=str, filename=str, download_url=str, sha256=str, size_bytes=int)
