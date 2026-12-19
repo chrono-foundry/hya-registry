@@ -3,7 +3,7 @@
 This repository serves the Hya bundle catalog from
 `https://raw.githubusercontent.com/chrono-foundry/hya-registry/main`.
 Registry v2 describes Native ABI v3 and portable bundles. Its `default`
-profile pins 21 first-party packages.
+profile lists 21 first-party packages.
 
 ## Use and refresh the catalog
 
@@ -27,7 +27,10 @@ inventory and native inventories for x86-64 Linux, ARM64 Linux, and ARM64
 macOS. A published bundle version names fixed bytes: re-importing identical
 artifacts leaves the bundle manifests unchanged, and the importer rejects a
 release whose artifact for an already published version and target differs,
-so bump the bundle's version whenever its archive changes. The v3 source
+so bump the bundle's version whenever its archive changes. Pass
+`--hya-version-req '>=X.Y.Z'` when the release was verified only on newer
+hosts: the releases this import adds then carry that requirement, and an older
+host keeps installing the newest release it accepts. The v3 source
 recipe can hold one SDK URL. It points to the x86-64 Linux archive. For source builds on another target, set
 `HYA_ABI_SDK_ARCHIVE` to the matching SDK from the same release.
 
@@ -53,9 +56,9 @@ interface requirements. Portable artifacts use target `any`. The advisory
 feed at `/v2/advisories.json` uses advisory schema version 1 and has an
 adjacent `.sigstore.json` proof.
 
-V2 profiles pin the members of their v1 profile plus the v2-only members in
-`V2_PROFILE_ADDITIONS`, minus the members in `V2_PROFILE_REMOVALS`
-(`scripts/registry_metadata.py`). `hya/openai-oauth` joins `default`,
+V2 profiles list, without versions, the members of their v1 profile plus the
+v2-only members in `V2_PROFILE_ADDITIONS`, minus the members in
+`V2_PROFILE_REMOVALS` (`scripts/registry_metadata.py`). `hya/openai-oauth` joins `default`,
 `minimal` and `providers` there. `hya/hashline` leaves `default` and `minimal`,
 so a profile install keeps the standard `read`, `write`, `edit` and `grep`
 tools. `hya/hashline` is temporarily deprecated and disabled in the new host.

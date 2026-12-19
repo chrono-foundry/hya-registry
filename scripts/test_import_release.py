@@ -109,8 +109,8 @@ class ImportReleaseTest(unittest.TestCase):
         self.assertEqual(archive["abi_major"], 3)
         self.assertNotIn("abi_digest", archive)
         self.assertNotIn("sigstore_bundle_url", archive)
-        self.assertIn("hya/multi-agent@0.2.0", read(Path("v2/profiles/default.json"))["bundles"])
-        self.assertIn("hya/openai-oauth@0.2.0", read(Path("v2/profiles/providers.json"))["bundles"])
+        self.assertIn("hya/multi-agent", read(Path("v2/profiles/default.json"))["bundles"])
+        self.assertIn("hya/openai-oauth", read(Path("v2/profiles/providers.json"))["bundles"])
         ids = lambda path: {spec.split("@", 1)[0] for spec in read(path)["bundles"]}
         for name, removed in V2_PROFILE_REMOVALS.items():
             # Left out of the v2 profile, still in the v1 profile and the v2 catalog.
@@ -186,6 +186,17 @@ class ImportReleaseTest(unittest.TestCase):
         write(path, document)
         with self.assertRaisesRegex(ValueError, "invalid compatible ABI SDK fallback URL"):
             VALIDATOR.validate_catalog(2)
+
+    def test_v2_host_requirement_applies_only_to_added_releases(self):
+        IMPORTER.main(self.make_assets(3, "0.2.0"), "v0.2.0", "c" * 40, protocol=2)
+        IMPORTER.main(self.make_assets(3, "0.2.1"), "v0.2.1", "d" * 40, protocol=2,
+                      hya_version_req=">=0.67.3")
+        newest, oldest = read(Path("v2/bundles/hya/multi-agent.json"))["versions"]
+        self.assertEqual(newest["hya_version_req"], ">=0.67.3")
+        self.assertNotIn("hya_version_req", oldest)
+        with self.assertRaisesRegex(ValueError, "minimum host version"):
+            IMPORTER.main(self.make_assets(3, "0.2.2"), "v0.2.2", "e" * 40, protocol=2,
+                          hya_version_req="^0.67")
 
     def test_validator_blocks_local_preview_by_default_and_allows_explicit_opt_in(self):
         IMPORTER.main(self.make_assets(3, "0.2.0", local=True), protocol=2, local=True)
