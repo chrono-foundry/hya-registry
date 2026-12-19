@@ -5,6 +5,108 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.2.7",
+      "published_at": "2026-12-19T20:28:18+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--plan-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--plan-aarch64-apple-darwin.hyabundle",
+          "sha256": "fe0ff7455675bdc6b4a5f991db0f00a4ab1a377aad74d59ba3eab5e4d3de6304",
+          "size_bytes": 6660952,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--plan-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--plan-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--plan-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "1a57e4ae2a56348f64eab650f16755f9122ae604344d51b6189a4f03ceea24bb",
+          "size_bytes": 6633825,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--plan-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--plan-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--plan-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "cb03b7884e2feb52b17516e71f2c2e0f508551b0386253b3fe2b748b4a726591",
+          "size_bytes": 5453472,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--plan-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 1,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            },
+            {
+              "interface_id": 13,
+              "min_revision": 1
+            }
+          ]
+        }
+      ],
+      "hya_version_req": ">=0.67.3",
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "36bed450d2621c420bbce500092fccd885ca9c7c",
+        "subdir": "bundles/builtin/plan",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "required_interfaces": [
+          {
+            "interface_id": 1,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 3,
+            "min_revision": 1
+          },
+          {
+            "interface_id": 13,
+            "min_revision": 1
+          }
+        ],
+        "sdk_version": "1.0.0",
+        "abi_sdk_url_template": "https://github.com/chrono-foundry/hya/releases/download/sdk-v1.0.0/hya-abi-v3-sdk-1.0.0-{target}.tar.gz",
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya/releases/download/sdk-v1.0.0/hya-abi-v3-sdk-1.0.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.2.5",
       "published_at": "2026-12-18T02:04:08+00:00",
       "requires": [],

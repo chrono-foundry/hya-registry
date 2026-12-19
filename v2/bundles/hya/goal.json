@@ -5,6 +5,76 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.2.7",
+      "published_at": "2026-12-19T20:28:18+00:00",
+      "requires": [],
+      "runtime_kind": "native",
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "filename": "hya--goal-aarch64-apple-darwin.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--goal-aarch64-apple-darwin.hyabundle",
+          "sha256": "cdf75abc0f006b73ea49b3c1218a8ac4201bd6ba0f1e7adcb9bcf62f072667f5",
+          "size_bytes": 5820920,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--goal-aarch64-apple-darwin.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "filename": "hya--goal-aarch64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--goal-aarch64-unknown-linux-gnu.hyabundle",
+          "sha256": "8ff323fc7b43f8ad821decf3ad999f259f0323ff11f1b7a87f39943bd5bf0779",
+          "size_bytes": 6055202,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--goal-aarch64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            }
+          ]
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "filename": "hya--goal-x86_64-unknown-linux-gnu.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--goal-x86_64-unknown-linux-gnu.hyabundle",
+          "sha256": "cf7bea607377dc157d08d26f002e189837085e5c4fba6e8882e10ee17130d343",
+          "size_bytes": 4814912,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya--goal-x86_64-unknown-linux-gnu.hyabundle.sigstore.json",
+          "abi_major": 3,
+          "required_interfaces": [
+            {
+              "interface_id": 3,
+              "min_revision": 1
+            }
+          ]
+        }
+      ],
+      "hya_version_req": ">=0.67.3",
+      "source": {
+        "git_url": "https://github.com/chrono-foundry/hya-bundles.git",
+        "commit": "36bed450d2621c420bbce500092fccd885ca9c7c",
+        "subdir": "bundles/builtin/goal",
+        "crate_dir": "native",
+        "abi_version": 3,
+        "required_interfaces": [
+          {
+            "interface_id": 3,
+            "min_revision": 1
+          }
+        ],
+        "sdk_version": "1.0.0",
+        "abi_sdk_url_template": "https://github.com/chrono-foundry/hya/releases/download/sdk-v1.0.0/hya-abi-v3-sdk-1.0.0-{target}.tar.gz",
+        "compatible_abi_sdk": "https://github.com/chrono-foundry/hya/releases/download/sdk-v1.0.0/hya-abi-v3-sdk-1.0.0-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "version": "0.2.5",
       "published_at": "2026-12-18T02:04:08+00:00",
       "requires": [],

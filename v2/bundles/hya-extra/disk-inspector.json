@@ -5,6 +5,23 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.1.1",
+      "published_at": "2026-12-19T20:28:18+00:00",
+      "requires": [],
+      "runtime_kind": "js",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya-extra--disk-inspector-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya-extra--disk-inspector-any.hyabundle",
+          "sha256": "8135c28ceb2e81d7832e6a3976839348b73ca8cb5358fb7dd96cf5898e6a87b8",
+          "size_bytes": 24551,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya-bundles/releases/download/v0.6.0/hya-extra--disk-inspector-any.hyabundle.sigstore.json"
+        }
+      ],
+      "hya_version_req": ">=0.67.3"
+    },
+    {
       "version": "0.1.0",
       "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],
