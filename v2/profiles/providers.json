@@ -4,10 +4,10 @@
   "version": "2.0.0",
   "description": "Model providers",
   "bundles": [
-    "hya/provider-anthropic@0.4.2",
-    "hya/provider-google@0.2.6",
-    "hya/provider-openai@0.3.5",
-    "hya/provider-grok@0.2.5",
-    "hya/openai-oauth@0.2.5"
+    "hya/provider-anthropic",
+    "hya/provider-google",
+    "hya/provider-openai",
+    "hya/provider-grok",
+    "hya/openai-oauth"
   ]
 }

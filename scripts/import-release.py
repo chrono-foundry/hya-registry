@@ -56,9 +56,13 @@ def import_snapshots(root, assets, checksums, targets, download, hya_versions):
     return list(snapshots.items())
 
 
-def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=False):
+def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=False,
+         hya_version_req=None):
     if not local and (not tag or not re.fullmatch(r"[0-9a-f]{40}", commit or "")):
         raise ValueError("expected the release tag and full bundle source commit")
+    if hya_version_req is not None and (protocol != 2 or not re.fullmatch(
+            r">=(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", hya_version_req)):
+        raise ValueError("expected a Registry v2 minimum host version such as >=0.67.3")
     if local and protocol != 2:
         raise ValueError("--local is available only for Registry v2")
     checksums = {}
@@ -143,6 +147,9 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
 
         release = dict(version=version, published_at=now, requires=row["requires"],
                        runtime_kind=kind, artifacts=artifacts)
+        if hya_version_req is not None:
+            # Older hosts skip this release and keep resolving the newest one they accept.
+            release["hya_version_req"] = hya_version_req
         if native and not local:
             source = dict(git_url=f"{REPO}.git", commit=commit, subdir=row["subdir"],
                           crate_dir=row["crate_dir"], abi_version=major, **compatibility)
@@ -203,8 +210,9 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
     if protocol == 2:
         for name in PROFILES:
             profile = read(Path(f"v1/profiles/{name}.json"))
+            # Members carry no version: each host installs the newest release it accepts.
             profile.update(schema_version=2, version="2.0.0", bundles=[
-                f'{spec.split("@", 1)[0]}@{index[spec.split("@", 1)[0]]["latest_version"]}'
+                spec.split("@", 1)[0]
                 for spec in profile["bundles"] + V2_PROFILE_ADDITIONS.get(name, [])
                 if spec.split("@", 1)[0] not in V2_PROFILE_REMOVALS.get(name, [])
             ])
@@ -229,6 +237,8 @@ if __name__ == "__main__":
                         help="Prepare unsigned Registry v2 metadata for the locally built targets")
     parser.add_argument("--hya-version", action="append", default=[],
                         help="Compatible Hya host version to record on new v1 ABI snapshots")
+    parser.add_argument("--hya-version-req", metavar=">=X.Y.Z",
+                        help="Minimum Hya host for the releases this Registry v2 import adds")
     args = parser.parse_args()
     main(args.directory, args.tag, args.commit, args.hya_version,
-         protocol=args.protocol, local=args.local)
+         protocol=args.protocol, local=args.local, hya_version_req=args.hya_version_req)
