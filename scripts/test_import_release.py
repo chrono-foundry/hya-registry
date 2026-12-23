@@ -248,6 +248,11 @@ class ImportReleaseTest(unittest.TestCase):
                         "after": ["hya/compaction"],
                     },
                     {
+                        "point": "hya.hook/hya/multi-agent:spawn",
+                        "topology": "pipeline",
+                        "mode": "scoped",
+                    },
+                    {
                         "point": "hya.hook/session.start",
                         "topology": "fan_out",
                         "mode": "pure",

@@ -56,8 +56,8 @@ _HOST_VERSION_REQ = re.compile(
     rf"^>=(?P<min>{_CANONICAL_VERSION})(?:,\s*(?P<op><=?)(?P<max>{_CANONICAL_VERSION}))?$"
 )
 _BUNDLE_ID = re.compile(r"^[a-z0-9-]+/[a-z0-9-]+$")
-_SYSTEM_TARGET = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
-_CUSTOM_IDENT = re.compile(r"^[a-z][a-z0-9._-]*$")
+_SYSTEM_TARGET_SEG = re.compile(r"^[A-Za-z0-9._:-]+$")
+_CUSTOM_TOKEN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -136,43 +136,74 @@ def check_sdk_features(features, *, sdk_version=None):
         )
 
 
+def _is_valid_custom_token(seg):
+    return (
+        type(seg) is str
+        and bool(seg)
+        and seg not in {".", ".."}
+        and ".." not in seg
+        and _CUSTOM_TOKEN.fullmatch(seg) is not None
+    )
+
+
+def _is_valid_system_target(target):
+    if not target or target.startswith("/") or target.endswith("/"):
+        return False
+    return all(
+        bool(seg)
+        and seg not in {".", ".."}
+        and ".." not in seg
+        and _SYSTEM_TARGET_SEG.fullmatch(seg) is not None
+        for seg in target.split("/")
+    )
+
+
 def validate_custom_namespace(namespace):
-    if type(namespace) is not str or not _CUSTOM_IDENT.fullmatch(namespace) or ".." in namespace:
+    if type(namespace) is not str or not namespace:
         raise ValueError(f"invalid mount namespace {namespace!r}")
+    segments = namespace.split("/")
+    if not all(_is_valid_custom_token(seg) for seg in segments):
+        raise ValueError(f"invalid mount namespace {namespace!r}")
+    first = segments[0]
     if (
-        namespace in RESERVED_MOUNT_NAMESPACES
-        or namespace.startswith("hya.")
-        or namespace.startswith("host.")
+        first in RESERVED_MOUNT_NAMESPACES
+        or first.startswith("hya.")
+        or first.startswith("host.")
     ):
         raise ValueError(f"reserved mount namespace {namespace!r}")
 
 
 def validate_mount_point(point, *, allow_reserved_override_tools=True):
     """Validate a mount point matching `hya.<kind>/<target>` or `<ns>/<op>`."""
-    if type(point) is not str:
-        raise ValueError(f"invalid mount point {point!r}: expected str")
-    prefix, sep, target = point.partition("/")
-    if sep != "/" or not prefix or not target or "/" in target:
-        raise ValueError(f"invalid mount point {point!r}: expected '<domain>/<target>'")
-    if prefix == "hya":
-        raise ValueError(
-            f"reserved mount namespace in {point!r}: system mounts must use 'hya.<kind>/<target>'"
-        )
-    if prefix == "host" or prefix.startswith("host."):
-        raise ValueError(f"reserved mount namespace in {point!r}: 'host' domain is host-only")
-    if prefix.startswith("hya."):
+    if type(point) is not str or not point or len(point.encode("utf-8")) > 256:
+        raise ValueError(f"invalid mount point {point!r}: expected 1..=256 byte str")
+    if any(ord(ch) < 0x20 or ch.isspace() for ch in point):
+        raise ValueError(f"invalid mount point {point!r}: must not contain whitespace or control chars")
+    if point.startswith("hya."):
+        prefix, sep, target = point.partition("/")
+        if sep != "/" or not target:
+            raise ValueError(f"invalid mount point {point!r}: expected 'hya.<kind>/<target>'")
         kind = prefix.removeprefix("hya.")
         if kind not in SYSTEM_MOUNT_KINDS:
             raise ValueError(f"reserved or unknown system mount kind {prefix!r} in {point!r}")
-        if not _SYSTEM_TARGET.fullmatch(target) or ".." in target:
+        if not _is_valid_system_target(target):
             raise ValueError(f"invalid system mount target {target!r} in {point!r}")
         if not allow_reserved_override_tools and kind == "tool" and target in RESERVED_OVERRIDE_TOOLS:
             raise ValueError(f"reserved kernel tool mount {point!r} cannot be exported or replaced")
         return "system", prefix, target
-    validate_custom_namespace(prefix)
-    if not _CUSTOM_IDENT.fullmatch(target) or ".." in target:
-        raise ValueError(f"invalid custom mount operation {target!r} in {point!r}")
-    return "custom", prefix, target
+    if point == "hya" or point.startswith("hya/"):
+        raise ValueError(
+            f"reserved mount namespace in {point!r}: system mounts must use 'hya.<kind>/<target>'"
+        )
+    if point == "host" or point.startswith("host/") or point.startswith("host."):
+        raise ValueError(f"reserved mount namespace in {point!r}: 'host' domain is host-only")
+    namespace, sep, operation = point.rpartition("/")
+    if sep != "/" or not namespace or not operation:
+        raise ValueError(f"invalid mount point {point!r}: expected '<domain>/<target>'")
+    validate_custom_namespace(namespace)
+    if not _is_valid_custom_token(operation):
+        raise ValueError(f"invalid custom mount operation {operation!r} in {point!r}")
+    return "custom", namespace, operation
 
 
 def _validate_peer_list(values, field_name, *, bundle_id=None):
@@ -203,7 +234,7 @@ def _validate_contract(contract, *, revision_field):
         )
     validate_custom_namespace(contract["namespace"])
     operation = contract["operation"]
-    if type(operation) is not str or not _CUSTOM_IDENT.fullmatch(operation) or ".." in operation:
+    if not _is_valid_custom_token(operation):
         raise ValueError(f"contract: invalid operation {operation!r}")
     for key in ("major", revision_field):
         value = contract[key]
