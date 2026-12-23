@@ -10,7 +10,9 @@ from urllib.parse import urlsplit
 
 from registry_metadata import (
     NATIVE_TARGETS, PROFILES, SDK_FALLBACK_TARGET, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS,
-    check_sdk_version, read, sdk_url, sdk_url_template, version_key,
+    check_sdk_features, check_sdk_version, parse_host_version_req, read, sdk_url,
+    sdk_url_template, validate_catalog_mount_graph, validate_mounts,
+    validate_unified_bus_host_gating, version_key,
 )
 
 RUNTIME_KINDS = {"native", "static", "js", "process", "tui", "bun"}
@@ -166,8 +168,11 @@ def validate_catalog(protocol, *, allow_local=False):
             )
         versions = {}
         for release in bundle["versions"]:
+            release_optional = dict(source=dict, hya_version_req=str)
+            if protocol == 2:
+                release_optional["mounts"] = dict
             fields(release, dict(version=str, published_at=str, requires=list, runtime_kind=str,
-                                 artifacts=list), optional=dict(source=dict, hya_version_req=str),
+                                 artifacts=list), optional=release_optional,
                    strict=strict)
             version = release["version"]
             version_key(version)
@@ -175,6 +180,10 @@ def validate_catalog(protocol, *, allow_local=False):
                 raise ValueError(f"{bundle_id}: duplicate release {version}")
             versions[version] = release
             timestamp(release["published_at"])
+            if release.get("hya_version_req") is not None:
+                parse_host_version_req(release["hya_version_req"])
+            if protocol == 2 and release.get("mounts") is not None:
+                validate_mounts(release["mounts"], bundle_id=bundle_id)
             kind = release["runtime_kind"]
             if kind not in RUNTIME_KINDS or not release["artifacts"]:
                 raise ValueError(f"{bundle_id}: invalid runtime kind or empty release")
@@ -185,7 +194,7 @@ def validate_catalog(protocol, *, allow_local=False):
             if source is not None:
                 optional = dict(subdir=str, compatible_abi_sdk=str)
                 if protocol == 2:
-                    optional.update(sdk_version=str, abi_sdk_url_template=str)
+                    optional.update(sdk_version=str, sdk_features=list, abi_sdk_url_template=str)
                 fields(source, dict(git_url=str, commit=str, crate_dir=str, abi_version=int),
                        optional=optional, strict=strict)
                 if kind != "native" or source["abi_version"] != major or not re.fullmatch(
@@ -198,6 +207,7 @@ def validate_catalog(protocol, *, allow_local=False):
                         raise ValueError(f"{bundle_id}: ABI v3 source recipe requires an SDK URL")
                     sdk_version = source.get("sdk_version")
                     template = source.get("abi_sdk_url_template")
+                    sdk_features = source.get("sdk_features")
                     if sdk_version is not None:
                         check_sdk_version(sdk_version)
                         if template != sdk_url_template(sdk_version):
@@ -207,6 +217,8 @@ def validate_catalog(protocol, *, allow_local=False):
                             raise ValueError(f"{bundle_id}: invalid compatible ABI SDK fallback URL")
                     elif template is not None:
                         raise ValueError(f"{bundle_id}: ABI SDK URL template requires sdk_version")
+                    if sdk_features is not None:
+                        check_sdk_features(sdk_features, sdk_version=sdk_version)
             artifact_keys = set()
             for artifact in release["artifacts"]:
                 required = dict(target=str, filename=str, download_url=str, sha256=str, size_bytes=int)
@@ -247,6 +259,8 @@ def validate_catalog(protocol, *, allow_local=False):
                 if key in artifact_keys:
                     raise ValueError(f"{bundle_id}: duplicate artifact {key}")
                 artifact_keys.add(key)
+            if protocol == 2:
+                validate_unified_bus_host_gating(bundle_id, release)
 
         latest = entry["latest_version"]
         if not versions or latest != max(versions, key=version_key):
@@ -269,6 +283,12 @@ def validate_catalog(protocol, *, allow_local=False):
 
     for owner, spec in dependencies:
         validate_ref(owner, spec)
+    if protocol == 2:
+        latest_releases = {
+            entry["id"]: releases[entry["id"]][entry["latest_version"]]
+            for entry in index["bundles"]
+        }
+        validate_catalog_mount_graph(latest_releases)
     counts = {}
     for name in index["profiles"]:
         profile = document(root / "profiles" / f"{name}.json",

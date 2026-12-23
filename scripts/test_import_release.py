@@ -8,7 +8,10 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from registry_metadata import NATIVE_TARGETS, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS, read, write
+from registry_metadata import (
+    BASE_SDK_FEATURES, NATIVE_TARGETS, UNIFIED_BUS_SDK_FEATURES, V2_PROFILE_ADDITIONS,
+    V2_PROFILE_REMOVALS, read, write,
+)
 
 SCRIPTS = Path(__file__).resolve().parent
 SPEC = spec_from_file_location("import_release", SCRIPTS / "import-release.py")
@@ -34,10 +37,15 @@ class ImportReleaseTest(unittest.TestCase):
         self.legacy = contents(Path("v1"))
         self.discovery = contents(Path(".well-known"))
 
-    def make_assets(self, major, version, *, local=False, build="", sdk_version=None):
+    def make_assets(self, major, version, *, local=False, build="", sdk_version=None,
+                    sdk_features=None, mounts_by_id=None, required_interfaces_by_id=None,
+                    optional_interfaces_by_id=None):
         assets = Path("assets-" + ("local" if local else str(major)) + "-" + version + build)
         assets.mkdir()
         targets = {"x86_64-unknown-linux-gnu"} if local else NATIVE_TARGETS
+        mounts_by_id = mounts_by_id or {}
+        required_interfaces_by_id = required_interfaces_by_id or {}
+        optional_interfaces_by_id = optional_interfaces_by_id or {}
         for target in sorted(targets | {"any"}):
             inventory = []
             v2_only = [dict(id=id_, name=id_.split("/")[1], runtime_kind="native", summary="",
@@ -55,14 +63,21 @@ class ImportReleaseTest(unittest.TestCase):
                            runtime_kind=kind, filename=filename,
                            capabilities=entry["capabilities"], has_tui=entry["has_tui"],
                            requires=[], crate_dir="native", subdir=f'bundles/{entry["name"]}')
+                if entry["id"] in mounts_by_id:
+                    row["mounts"] = mounts_by_id[entry["id"]]
                 if kind == "native":
                     row["abi_version"] = major
                     if major == 3:
-                        row.update(encoding="protobuf", required_interfaces=[
-                            dict(interface_id=1, min_revision=1)
-                        ], optional_interfaces=[])
+                        req_ifaces = required_interfaces_by_id.get(
+                            entry["id"], [dict(interface_id=1, min_revision=1)]
+                        )
+                        opt_ifaces = optional_interfaces_by_id.get(entry["id"], [])
+                        row.update(encoding="protobuf", required_interfaces=req_ifaces,
+                                   optional_interfaces=opt_ifaces)
                         if sdk_version is not None:
                             row["sdk_version"] = sdk_version
+                        if sdk_features is not None:
+                            row["sdk_features"] = list(sdk_features)
                 inventory.append(row)
             write(assets / f"inventory-{target}.json", inventory)
             if major == 2 and target != "any":
@@ -213,6 +228,505 @@ class ImportReleaseTest(unittest.TestCase):
         for artifact in legacy["versions"][0]["artifacts"]:
             snapshot = read(Path("v1/abi") / (artifact["abi_digest"] + ".json"))
             self.assertIn("0.55.9", snapshot["hya_versions"])
+
+    def test_v2_valid_mounts_sdk_v2_1_features_and_host_gating(self):
+        v21_features = sorted(BASE_SDK_FEATURES | UNIFIED_BUS_SDK_FEATURES)
+        mounts_by_id = {
+            "hya/multi-agent": {
+                "exports": [
+                    {
+                        "point": "hya.api/multi-agent",
+                        "topology": "exclusive",
+                        "mode": "scoped",
+                        "replaces": ["builtin"],
+                        "streams": True,
+                    },
+                    {
+                        "point": "hya.hook/chat.params",
+                        "topology": "pipeline",
+                        "mode": "scoped",
+                        "after": ["hya/compaction"],
+                    },
+                    {
+                        "point": "hya.hook/session.start",
+                        "topology": "fan_out",
+                        "mode": "pure",
+                    },
+                    {
+                        "point": "loop.eval/verify",
+                        "topology": "exclusive",
+                        "mode": "pure",
+                        "contract": {
+                            "namespace": "loop.eval",
+                            "operation": "verify",
+                            "major": 1,
+                            "revision": 1,
+                            "schema_sha256": "a" * 64,
+                        },
+                    },
+                ],
+                "consumes": [
+                    {"point": "hya.api/agent-channels", "optional": True},
+                    {
+                        "contract": {
+                            "namespace": "team.mail",
+                            "operation": "deliver",
+                            "major": 1,
+                            "min_revision": 2,
+                        },
+                        "optional": False,
+                    },
+                ],
+            },
+            "hya/core-skills": {
+                "exports": [
+                    {
+                        "point": "hya.skill/code-review",
+                        "topology": "exclusive",
+                        "mode": "pure",
+                    }
+                ],
+                "consumes": [],
+            },
+        }
+        req_ifaces = {
+            "hya/multi-agent": [
+                {"interface_id": 1, "min_revision": 1},
+                {"interface_id": 16, "min_revision": 2},
+                {"interface_id": 112, "min_revision": 2},
+            ]
+        }
+        assets = self.make_assets(
+            3, "0.3.0",
+            sdk_version="2.1.0",
+            sdk_features=v21_features,
+            mounts_by_id=mounts_by_id,
+            required_interfaces_by_id=req_ifaces,
+        )
+        IMPORTER.main(
+            assets, "v0.7.0", "f" * 40, protocol=2, hya_version_req=">=0.68.0, <1.0.0"
+        )
+        bundle = read(Path("v2/bundles/hya/multi-agent.json"))
+        release = bundle["versions"][0]
+        self.assertEqual(release["hya_version_req"], ">=0.68.0, <1.0.0")
+        self.assertEqual(release["mounts"], mounts_by_id["hya/multi-agent"])
+        self.assertEqual(release["source"]["sdk_version"], "2.1.0")
+        self.assertEqual(release["source"]["sdk_features"], v21_features)
+        shutil.copy2("v1/advisories.json", "v2/advisories.json")
+        shutil.copy2("v1/advisories.json.sigstore.json", "v2/advisories.json.sigstore.json")
+        VALIDATOR.validate_catalog(1)
+        VALIDATOR.validate_catalog(2)
+
+    def test_v2_rejects_invalid_mounts_and_reserved_namespaces(self):
+        invalid_cases = [
+            (
+                "reserved hya bare namespace",
+                {"exports": [{"point": "hya/read", "topology": "exclusive", "mode": "pure"}]},
+                "reserved mount namespace",
+            ),
+            (
+                "unknown hya system kind",
+                {"exports": [{"point": "hya.secret/foo", "topology": "exclusive", "mode": "pure"}]},
+                "reserved or unknown system mount kind",
+            ),
+            (
+                "reserved host namespace",
+                {"exports": [{"point": "host/store", "topology": "exclusive", "mode": "pure"}]},
+                "reserved mount namespace",
+            ),
+            (
+                "reserved host prefixed namespace",
+                {"exports": [{"point": "host.session/read", "topology": "exclusive", "mode": "pure"}]},
+                "reserved mount namespace",
+            ),
+            (
+                "reserved kernel tool todo",
+                {"exports": [{"point": "hya.tool/todo", "topology": "exclusive", "mode": "scoped"}]},
+                "reserved kernel tool mount",
+            ),
+            (
+                "reserved kernel tool rewrite",
+                {"exports": [{"point": "hya.tool/rewrite", "topology": "exclusive", "mode": "scoped"}]},
+                "reserved kernel tool mount",
+            ),
+            (
+                "reserved contract namespace",
+                {
+                    "consumes": [
+                        {
+                            "contract": {
+                                "namespace": "host.bus",
+                                "operation": "call",
+                                "major": 1,
+                                "min_revision": 1,
+                            }
+                        }
+                    ]
+                },
+                "reserved mount namespace",
+            ),
+            (
+                "invalid topology",
+                {"exports": [{"point": "hya.tool/read", "topology": "broadcast", "mode": "pure"}]},
+                "invalid topology",
+            ),
+            (
+                "invalid mode",
+                {"exports": [{"point": "hya.tool/read", "topology": "exclusive", "mode": "direct"}]},
+                "invalid mode",
+            ),
+            (
+                "replaces on pipeline",
+                {
+                    "exports": [
+                        {
+                            "point": "hya.hook/chat.params",
+                            "topology": "pipeline",
+                            "mode": "scoped",
+                            "replaces": ["builtin"],
+                        }
+                    ]
+                },
+                "replaces is only valid for exclusive",
+            ),
+            (
+                "before on exclusive",
+                {
+                    "exports": [
+                        {
+                            "point": "hya.api/multi-agent",
+                            "topology": "exclusive",
+                            "mode": "scoped",
+                            "before": ["hya/compaction"],
+                        }
+                    ]
+                },
+                "before/after are only valid for pipeline",
+            ),
+            (
+                "invalid peer ID",
+                {
+                    "exports": [
+                        {
+                            "point": "hya.api/multi-agent",
+                            "topology": "exclusive",
+                            "mode": "scoped",
+                            "replaces": ["not-a-bundle"],
+                        }
+                    ]
+                },
+                "invalid peer ID",
+            ),
+            (
+                "consumes both point and contract",
+                {
+                    "consumes": [
+                        {
+                            "point": "hya.tool/read",
+                            "contract": {
+                                "namespace": "acme.eval",
+                                "operation": "run",
+                                "major": 1,
+                                "min_revision": 1,
+                            },
+                        }
+                    ]
+                },
+                "exactly one of point or contract",
+            ),
+            (
+                "contract point mismatch",
+                {
+                    "exports": [
+                        {
+                            "point": "acme.eval/run",
+                            "topology": "exclusive",
+                            "mode": "pure",
+                            "contract": {
+                                "namespace": "acme.eval",
+                                "operation": "other",
+                                "major": 1,
+                                "revision": 1,
+                            },
+                        }
+                    ]
+                },
+                "does not match mount point",
+            ),
+        ]
+        for idx, (label, bad_mounts, pattern) in enumerate(invalid_cases):
+            with self.subTest(case=label):
+                assets = self.make_assets(
+                    3, f"0.4.{idx}",
+                    mounts_by_id={"hya/multi-agent": bad_mounts},
+                )
+                with self.assertRaisesRegex(ValueError, pattern):
+                    IMPORTER.main(
+                        assets, f"v0.8.{idx}", "a" * 40, protocol=2, hya_version_req=">=0.68.0"
+                    )
+                self.assertFalse(Path("v2").exists())
+
+    def test_v2_rejects_mount_cycles_single_and_cross_bundle(self):
+        # Single-bundle self-cycle in replaces
+        assets = self.make_assets(
+            3, "0.5.0",
+            mounts_by_id={
+                "hya/multi-agent": {
+                    "exports": [
+                        {
+                            "point": "hya.api/multi-agent",
+                            "topology": "exclusive",
+                            "mode": "scoped",
+                            "replaces": ["hya/multi-agent"],
+                        }
+                    ]
+                }
+            },
+        )
+        with self.assertRaisesRegex(ValueError, "self-reference cycle"):
+            IMPORTER.main(assets, "v0.9.0", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
+        self.assertFalse(Path("v2").exists())
+
+        # Single-bundle direct before/after overlap cycle
+        assets = self.make_assets(
+            3, "0.5.1",
+            mounts_by_id={
+                "hya/multi-agent": {
+                    "exports": [
+                        {
+                            "point": "hya.hook/chat.params",
+                            "topology": "pipeline",
+                            "mode": "scoped",
+                            "before": ["hya/compaction"],
+                            "after": ["hya/compaction"],
+                        }
+                    ]
+                }
+            },
+        )
+        with self.assertRaisesRegex(ValueError, "pipeline ordering cycle"):
+            IMPORTER.main(assets, "v0.9.1", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
+        self.assertFalse(Path("v2").exists())
+
+        # Cross-bundle replaces cycle (hya/multi-agent <-> hya/compaction)
+        assets = self.make_assets(
+            3, "0.5.2",
+            mounts_by_id={
+                "hya/multi-agent": {
+                    "exports": [
+                        {
+                            "point": "hya.tool/custom",
+                            "topology": "exclusive",
+                            "mode": "scoped",
+                            "replaces": ["hya/compaction"],
+                        }
+                    ]
+                },
+                "hya/compaction": {
+                    "exports": [
+                        {
+                            "point": "hya.tool/custom",
+                            "topology": "exclusive",
+                            "mode": "scoped",
+                            "replaces": ["hya/multi-agent"],
+                        }
+                    ]
+                },
+            },
+        )
+        with self.assertRaisesRegex(ValueError, "replaces: cycle detected"):
+            IMPORTER.main(assets, "v0.9.2", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
+        self.assertFalse(Path("v2").exists())
+
+        # Cross-bundle pipeline ordering cycle (A before B, B before A)
+        assets = self.make_assets(
+            3, "0.5.3",
+            mounts_by_id={
+                "hya/multi-agent": {
+                    "exports": [
+                        {
+                            "point": "hya.hook/chat.params",
+                            "topology": "pipeline",
+                            "mode": "scoped",
+                            "before": ["hya/compaction"],
+                        }
+                    ]
+                },
+                "hya/compaction": {
+                    "exports": [
+                        {
+                            "point": "hya.hook/chat.params",
+                            "topology": "pipeline",
+                            "mode": "scoped",
+                            "before": ["hya/multi-agent"],
+                        }
+                    ]
+                },
+            },
+        )
+        with self.assertRaisesRegex(ValueError, "pipeline ordering: cycle detected"):
+            IMPORTER.main(assets, "v0.9.3", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
+        self.assertFalse(Path("v2").exists())
+
+        # Validator also catches a manually injected cross-bundle cycle
+        valid_assets = self.make_assets(
+            3, "0.5.4",
+            mounts_by_id={
+                "hya/multi-agent": {
+                    "exports": [
+                        {
+                            "point": "hya.hook/chat.params",
+                            "topology": "pipeline",
+                            "mode": "scoped",
+                            "after": ["hya/compaction"],
+                        }
+                    ]
+                }
+            },
+        )
+        IMPORTER.main(valid_assets, "v0.9.4", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
+        shutil.copy2("v1/advisories.json", "v2/advisories.json")
+        shutil.copy2("v1/advisories.json.sigstore.json", "v2/advisories.json.sigstore.json")
+        VALIDATOR.validate_catalog(2)
+        compaction_path = Path("v2/bundles/hya/compaction.json")
+        compaction_doc = read(compaction_path)
+        compaction_doc["versions"][0]["mounts"] = {
+            "exports": [
+                {
+                    "point": "hya.hook/chat.params",
+                    "topology": "pipeline",
+                    "mode": "scoped",
+                    "after": ["hya/multi-agent"],
+                }
+            ]
+        }
+        write(compaction_path, compaction_doc)
+        with self.assertRaisesRegex(ValueError, "pipeline ordering: cycle detected"):
+            VALIDATOR.validate_catalog(2)
+
+    def test_v2_sdk_features_and_host_version_gating(self):
+        # Unified bus features rejected on sdk 1.0.0
+        assets = self.make_assets(
+            3, "0.6.0", sdk_version="1.0.0", sdk_features=["binary_driver", "unified_mounts"]
+        )
+        with self.assertRaisesRegex(ValueError, "require sdk_version >= 2.1.0"):
+            IMPORTER.main(assets, "v0.10.0", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
+        self.assertFalse(Path("v2").exists())
+
+        # sdk 2.1.0 with incomplete sdk_features rejected
+        assets = self.make_assets(
+            3, "0.6.1", sdk_version="2.1.0", sdk_features=["binary_driver", "unified_mounts"]
+        )
+        with self.assertRaisesRegex(ValueError, "must declare unified bus features"):
+            IMPORTER.main(assets, "v0.10.1", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
+        self.assertFalse(Path("v2").exists())
+
+        # Unknown sdk_feature rejected
+        assets = self.make_assets(
+            3, "0.6.2",
+            sdk_version="2.1.0",
+            sdk_features=sorted(BASE_SDK_FEATURES | UNIFIED_BUS_SDK_FEATURES | {"bogus_feature"}),
+        )
+        with self.assertRaisesRegex(ValueError, "unsupported SDK feature"):
+            IMPORTER.main(assets, "v0.10.2", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
+        self.assertFalse(Path("v2").exists())
+
+        # mounts without hya_version_req rejected
+        assets = self.make_assets(
+            3, "0.6.3",
+            mounts_by_id={
+                "hya/multi-agent": {
+                    "exports": [
+                        {"point": "hya.api/multi-agent", "topology": "exclusive", "mode": "scoped"}
+                    ]
+                }
+            },
+        )
+        with self.assertRaisesRegex(ValueError, "require hya_version_req >=0.68.0"):
+            IMPORTER.main(assets, "v0.10.3", "a" * 40, protocol=2)
+        with self.assertRaisesRegex(ValueError, "is too low"):
+            IMPORTER.main(assets, "v0.10.3", "a" * 40, protocol=2, hya_version_req=">=0.67.3")
+        self.assertFalse(Path("v2").exists())
+
+        # 16@2 or 112@2 required interfaces require >=0.68.0
+        for idx, iface_id in enumerate((16, 112)):
+            assets = self.make_assets(
+                3, f"0.6.{4 + idx}",
+                required_interfaces_by_id={
+                    "hya/multi-agent": [{"interface_id": iface_id, "min_revision": 2}]
+                },
+            )
+            with self.assertRaisesRegex(ValueError, "require hya_version_req >=0.68.0"):
+                IMPORTER.main(assets, f"v0.10.{4 + idx}", "a" * 40, protocol=2)
+            with self.assertRaisesRegex(ValueError, "is too low"):
+                IMPORTER.main(
+                    assets, f"v0.10.{4 + idx}", "a" * 40, protocol=2, hya_version_req=">=0.67.4"
+                )
+        self.assertFalse(Path("v2").exists())
+
+        # 16@1 required and 16@2 optional remain accepted on pre-0.68 hosts
+        assets = self.make_assets(
+            3, "0.6.7",
+            sdk_version="1.0.0",
+            required_interfaces_by_id={
+                "hya/multi-agent": [{"interface_id": 16, "min_revision": 1}]
+            },
+            optional_interfaces_by_id={
+                "hya/compaction": [{"interface_id": 16, "min_revision": 2}]
+            },
+        )
+        IMPORTER.main(assets, "v0.10.7", "a" * 40, protocol=2, hya_version_req=">=0.67.3")
+        shutil.copy2("v1/advisories.json", "v2/advisories.json")
+        shutil.copy2("v1/advisories.json.sigstore.json", "v2/advisories.json.sigstore.json")
+        VALIDATOR.validate_catalog(2)
+
+        # Invalid upper host bound rejected
+        assets = self.make_assets(3, "0.6.6", sdk_version="2.1.0")
+        with self.assertRaisesRegex(ValueError, "upper bound must exceed"):
+            IMPORTER.main(
+                assets, "v0.10.6", "a" * 40, protocol=2, hya_version_req=">=0.68.0, <0.68.0"
+            )
+        self.assertEqual(read(Path("v2/bundles/hya/multi-agent.json"))["versions"][0]["version"], "0.6.7")
+
+    def test_historical_published_catalog_remains_valid_alongside_unified_bus_releases(self):
+        # Validate the actual repository v1 and v2 catalogs (historical v0.5.x and v0.6.0 entries)
+        with chdir(SCRIPTS.parent):
+            VALIDATOR.validate_catalog(1)
+            VALIDATOR.validate_catalog(2)
+
+        # Legacy 0.2.0 without mounts + newer 0.3.0 with mounts & >=0.68.0 coexist cleanly
+        IMPORTER.main(
+            self.make_assets(3, "0.2.0", sdk_version="1.0.0"),
+            "v0.6.0", "c" * 40, protocol=2, hya_version_req=">=0.67.3",
+        )
+        IMPORTER.main(
+            self.make_assets(
+                3, "0.3.0",
+                sdk_version="2.1.0",
+                sdk_features=sorted(BASE_SDK_FEATURES | UNIFIED_BUS_SDK_FEATURES),
+                mounts_by_id={
+                    "hya/multi-agent": {
+                        "exports": [
+                            {
+                                "point": "hya.api/multi-agent",
+                                "topology": "exclusive",
+                                "mode": "scoped",
+                            }
+                        ]
+                    }
+                },
+            ),
+            "v0.7.0", "d" * 40, protocol=2, hya_version_req=">=0.68.0",
+        )
+        shutil.copy2("v1/advisories.json", "v2/advisories.json")
+        shutil.copy2("v1/advisories.json.sigstore.json", "v2/advisories.json.sigstore.json")
+        VALIDATOR.validate_catalog(1)
+        VALIDATOR.validate_catalog(2)
+        newest, oldest = read(Path("v2/bundles/hya/multi-agent.json"))["versions"]
+        self.assertEqual(newest["hya_version_req"], ">=0.68.0")
+        self.assertIn("mounts", newest)
+        self.assertEqual(oldest["hya_version_req"], ">=0.67.3")
+        self.assertNotIn("mounts", oldest)
 
 
 if __name__ == "__main__":
