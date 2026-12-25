@@ -229,8 +229,8 @@ class ImportReleaseTest(unittest.TestCase):
             snapshot = read(Path("v1/abi") / (artifact["abi_digest"] + ".json"))
             self.assertIn("0.55.9", snapshot["hya_versions"])
 
-    def test_v2_valid_mounts_sdk_v2_1_features_and_host_gating(self):
-        v21_features = sorted(BASE_SDK_FEATURES | UNIFIED_BUS_SDK_FEATURES)
+    def test_v2_valid_mounts_sdk_v4_0_features_and_host_gating(self):
+        v40_features = sorted(BASE_SDK_FEATURES | UNIFIED_BUS_SDK_FEATURES)
         mounts_by_id = {
             "hya/multi-agent": {
                 "exports": [
@@ -258,6 +258,11 @@ class ImportReleaseTest(unittest.TestCase):
                         "mode": "pure",
                     },
                     {
+                        "point": "hya.events/team.status",
+                        "topology": "fan_out",
+                        "mode": "pure",
+                    },
+                    {
                         "point": "loop.eval/verify",
                         "topology": "exclusive",
                         "mode": "pure",
@@ -270,18 +275,6 @@ class ImportReleaseTest(unittest.TestCase):
                         },
                     },
                 ],
-                "consumes": [
-                    {"point": "hya.api/agent-channels", "optional": True},
-                    {
-                        "contract": {
-                            "namespace": "team.mail",
-                            "operation": "deliver",
-                            "major": 1,
-                            "min_revision": 2,
-                        },
-                        "optional": False,
-                    },
-                ],
             },
             "hya/core-skills": {
                 "exports": [
@@ -291,7 +284,6 @@ class ImportReleaseTest(unittest.TestCase):
                         "mode": "pure",
                     }
                 ],
-                "consumes": [],
             },
         }
         req_ifaces = {
@@ -303,8 +295,8 @@ class ImportReleaseTest(unittest.TestCase):
         }
         assets = self.make_assets(
             3, "0.3.0",
-            sdk_version="2.1.0",
-            sdk_features=v21_features,
+            sdk_version="4.0.0",
+            sdk_features=v40_features,
             mounts_by_id=mounts_by_id,
             required_interfaces_by_id=req_ifaces,
         )
@@ -315,8 +307,8 @@ class ImportReleaseTest(unittest.TestCase):
         release = bundle["versions"][0]
         self.assertEqual(release["hya_version_req"], ">=0.68.0, <1.0.0")
         self.assertEqual(release["mounts"], mounts_by_id["hya/multi-agent"])
-        self.assertEqual(release["source"]["sdk_version"], "2.1.0")
-        self.assertEqual(release["source"]["sdk_features"], v21_features)
+        self.assertEqual(release["source"]["sdk_version"], "4.0.0")
+        self.assertEqual(release["source"]["sdk_features"], v40_features)
         shutil.copy2("v1/advisories.json", "v2/advisories.json")
         shutil.copy2("v1/advisories.json.sigstore.json", "v2/advisories.json.sigstore.json")
         VALIDATOR.validate_catalog(1)
@@ -357,14 +349,17 @@ class ImportReleaseTest(unittest.TestCase):
             (
                 "reserved contract namespace",
                 {
-                    "consumes": [
+                    "exports": [
                         {
+                            "point": "hya.api/demo",
+                            "topology": "exclusive",
+                            "mode": "pure",
                             "contract": {
                                 "namespace": "host.bus",
                                 "operation": "call",
                                 "major": 1,
-                                "min_revision": 1,
-                            }
+                                "revision": 1,
+                            },
                         }
                     ]
                 },
@@ -423,21 +418,12 @@ class ImportReleaseTest(unittest.TestCase):
                 "invalid peer ID",
             ),
             (
-                "consumes both point and contract",
+                "mounts.consumes is disallowed",
                 {
-                    "consumes": [
-                        {
-                            "point": "hya.tool/read",
-                            "contract": {
-                                "namespace": "acme.eval",
-                                "operation": "run",
-                                "major": 1,
-                                "min_revision": 1,
-                            },
-                        }
-                    ]
+                    "exports": [],
+                    "consumes": [{"point": "hya.tool/read"}],
                 },
-                "exactly one of point or contract",
+                r"mounts: unexpected fields \['consumes'\]",
             ),
             (
                 "contract point mismatch",
@@ -614,13 +600,13 @@ class ImportReleaseTest(unittest.TestCase):
         assets = self.make_assets(
             3, "0.6.0", sdk_version="1.0.0", sdk_features=["binary_driver", "unified_mounts"]
         )
-        with self.assertRaisesRegex(ValueError, "require sdk_version >= 2.1.0"):
+        with self.assertRaisesRegex(ValueError, "require sdk_version >= 4.0.0"):
             IMPORTER.main(assets, "v0.10.0", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
         self.assertFalse(Path("v2").exists())
 
-        # sdk 2.1.0 with incomplete sdk_features rejected
+        # sdk 4.0.0 with incomplete sdk_features rejected
         assets = self.make_assets(
-            3, "0.6.1", sdk_version="2.1.0", sdk_features=["binary_driver", "unified_mounts"]
+            3, "0.6.1", sdk_version="4.0.0", sdk_features=["binary_driver", "unified_mounts"]
         )
         with self.assertRaisesRegex(ValueError, "must declare unified bus features"):
             IMPORTER.main(assets, "v0.10.1", "a" * 40, protocol=2, hya_version_req=">=0.68.0")
@@ -629,7 +615,7 @@ class ImportReleaseTest(unittest.TestCase):
         # Unknown sdk_feature rejected
         assets = self.make_assets(
             3, "0.6.2",
-            sdk_version="2.1.0",
+            sdk_version="4.0.0",
             sdk_features=sorted(BASE_SDK_FEATURES | UNIFIED_BUS_SDK_FEATURES | {"bogus_feature"}),
         )
         with self.assertRaisesRegex(ValueError, "unsupported SDK feature"):
@@ -686,7 +672,7 @@ class ImportReleaseTest(unittest.TestCase):
         VALIDATOR.validate_catalog(2)
 
         # Invalid upper host bound rejected
-        assets = self.make_assets(3, "0.6.6", sdk_version="2.1.0")
+        assets = self.make_assets(3, "0.6.6", sdk_version="4.0.0")
         with self.assertRaisesRegex(ValueError, "upper bound must exceed"):
             IMPORTER.main(
                 assets, "v0.10.6", "a" * 40, protocol=2, hya_version_req=">=0.68.0, <0.68.0"
@@ -707,7 +693,7 @@ class ImportReleaseTest(unittest.TestCase):
         IMPORTER.main(
             self.make_assets(
                 3, "0.3.0",
-                sdk_version="2.1.0",
+                sdk_version="4.0.0",
                 sdk_features=sorted(BASE_SDK_FEATURES | UNIFIED_BUS_SDK_FEATURES),
                 mounts_by_id={
                     "hya/multi-agent": {

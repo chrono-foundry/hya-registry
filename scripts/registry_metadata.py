@@ -22,7 +22,7 @@ UNIFIED_BUS_SDK_FEATURES = frozenset({
     "scoped_bus",
 })
 KNOWN_SDK_FEATURES = BASE_SDK_FEATURES | UNIFIED_BUS_SDK_FEATURES
-UNIFIED_BUS_MIN_SDK_VERSION = "2.1.0"
+UNIFIED_BUS_MIN_SDK_VERSION = "4.0.0"
 UNIFIED_BUS_MIN_HOST_VERSION = "0.68.0"
 UNIFIED_BUS_INTERFACE_MIN_REVISIONS = {16: 2, 112: 2}
 
@@ -40,6 +40,7 @@ SYSTEM_MOUNT_KINDS = frozenset({
     "skill",
     "agent",
     "command",
+    "events",
 })
 MOUNT_TOPOLOGIES = frozenset({"exclusive", "pipeline", "fan_out"})
 MOUNT_MODES = frozenset({"pure", "scoped"})
@@ -124,12 +125,12 @@ def check_sdk_features(features, *, sdk_version=None):
         if feature in seen:
             raise ValueError(f"sdk_features: duplicate SDK feature {feature!r}")
         seen.add(feature)
-    is_v2_1_plus = version_key(sdk_version) >= version_key(UNIFIED_BUS_MIN_SDK_VERSION)
-    if (seen & UNIFIED_BUS_SDK_FEATURES) and not is_v2_1_plus:
+    is_unified_bus_sdk = version_key(sdk_version) >= version_key(UNIFIED_BUS_MIN_SDK_VERSION)
+    if (seen & UNIFIED_BUS_SDK_FEATURES) and not is_unified_bus_sdk:
         raise ValueError(
             f"sdk_features: unified bus features require sdk_version >= {UNIFIED_BUS_MIN_SDK_VERSION}"
         )
-    if is_v2_1_plus and not (UNIFIED_BUS_SDK_FEATURES <= seen):
+    if is_unified_bus_sdk and not (UNIFIED_BUS_SDK_FEATURES <= seen):
         missing = sorted(UNIFIED_BUS_SDK_FEATURES - seen)
         raise ValueError(
             f"sdk_features: sdk_version {sdk_version} must declare unified bus features {missing}"
@@ -250,7 +251,7 @@ def validate_mounts(mounts, *, bundle_id=None):
     """Strictly validate a bundle release's `mounts` metadata."""
     if type(mounts) is not dict:
         raise ValueError("mounts: expected an object")
-    unknown = mounts.keys() - {"exports", "consumes"}
+    unknown = mounts.keys() - {"exports"}
     if unknown:
         raise ValueError(f"mounts: unexpected fields {sorted(unknown)}")
     exports = mounts.get("exports")
@@ -315,32 +316,6 @@ def validate_mounts(mounts, *, bundle_id=None):
                 raise ValueError(
                     f"mounts.exports[{point}]: contract {ns}/{op} does not match mount point"
                 )
-
-    consumes = mounts.get("consumes")
-    if consumes is None:
-        consumes = []
-    if type(consumes) is not list:
-        raise ValueError("mounts.consumes: expected a list")
-    consumed_points = set()
-    for consume in consumes:
-        if type(consume) is not dict:
-            raise ValueError("mounts.consumes: each entry must be an object")
-        unknown = consume.keys() - {"point", "contract", "optional"}
-        if unknown:
-            raise ValueError(f"mounts.consumes: unexpected fields {sorted(unknown)}")
-        point = consume.get("point")
-        contract = consume.get("contract")
-        if (point is None) == (contract is None):
-            raise ValueError("mounts.consumes: each entry must specify exactly one of point or contract")
-        if "optional" in consume and consume["optional"] is not None and type(consume["optional"]) is not bool:
-            raise ValueError("mounts.consumes: optional must be a boolean")
-        if point is not None:
-            validate_mount_point(point, allow_reserved_override_tools=True)
-            if point in consumed_points:
-                raise ValueError(f"mounts.consumes: duplicate mount point {point!r}")
-            consumed_points.add(point)
-        else:
-            _validate_contract(contract, revision_field="min_revision")
 
 
 def _detect_cycle(edges, label):
@@ -422,7 +397,7 @@ def requires_unified_bus_host(release):
 
 
 def validate_unified_bus_host_gating(bundle_id, release):
-    """Enforce >=0.68.0 host version bounds when mounts, sdk-v2.1.0, or 16@2 / 112@2 are required."""
+    """Enforce >=0.68.0 host version bounds when mounts, sdk-v4.0.0, or 16@2 / 112@2 are required."""
     if not requires_unified_bus_host(release):
         return
     req = release.get("hya_version_req")
