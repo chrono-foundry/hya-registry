@@ -254,9 +254,7 @@ def validate_mounts(mounts, *, bundle_id=None):
     unknown = mounts.keys() - {"exports"}
     if unknown:
         raise ValueError(f"mounts: unexpected fields {sorted(unknown)}")
-    exports = mounts.get("exports")
-    if exports is None:
-        exports = []
+    exports = mounts.get("exports", [])
     if type(exports) is not list:
         raise ValueError("mounts.exports: expected a list")
     exported_points = set()
@@ -278,22 +276,19 @@ def validate_mounts(mounts, *, bundle_id=None):
         mode = export["mode"]
         if type(mode) is not str or mode not in MOUNT_MODES:
             raise ValueError(f"mounts.exports[{point}]: invalid mode {mode!r}")
-        if "streams" in export and export["streams"] is not None and type(export["streams"]) is not bool:
+        if "streams" in export and type(export["streams"]) is not bool:
             raise ValueError(f"mounts.exports[{point}]: streams must be a boolean")
 
-        replaces = export.get("replaces")
         replaces_set = _validate_peer_list(
-            [] if replaces is None else replaces, f"mounts.exports[{point}].replaces",
+            export.get("replaces", []), f"mounts.exports[{point}].replaces",
             bundle_id=bundle_id,
         )
-        before = export.get("before")
         before_set = _validate_peer_list(
-            [] if before is None else before, f"mounts.exports[{point}].before",
+            export.get("before", []), f"mounts.exports[{point}].before",
             bundle_id=bundle_id,
         )
-        after = export.get("after")
         after_set = _validate_peer_list(
-            [] if after is None else after, f"mounts.exports[{point}].after",
+            export.get("after", []), f"mounts.exports[{point}].after",
             bundle_id=bundle_id,
         )
         if replaces_set and topology != "exclusive":

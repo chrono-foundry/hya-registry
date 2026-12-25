@@ -10,7 +10,7 @@ import unittest
 
 from registry_metadata import (
     BASE_SDK_FEATURES, NATIVE_TARGETS, UNIFIED_BUS_SDK_FEATURES, V2_PROFILE_ADDITIONS,
-    V2_PROFILE_REMOVALS, read, write,
+    V2_PROFILE_REMOVALS, read, validate_mounts, write,
 )
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -718,6 +718,91 @@ class ImportReleaseTest(unittest.TestCase):
         self.assertIn("mounts", newest)
         self.assertEqual(oldest["hya_version_req"], ">=0.67.3")
         self.assertNotIn("mounts", oldest)
+
+    def test_validate_mounts_rejects_explicit_null_for_non_nullable_fields(self):
+        # Omitted optional fields remain valid (matching Rust #[serde(default)]).
+        validate_mounts({})
+        validate_mounts(
+            {"exports": [{"point": "hya.api/x", "topology": "exclusive", "mode": "scoped"}]}
+        )
+        # Option<CapabilitySpecDecl> allows explicit null.
+        validate_mounts(
+            {
+                "exports": [
+                    {
+                        "point": "hya.api/x",
+                        "topology": "exclusive",
+                        "mode": "scoped",
+                        "contract": None,
+                    }
+                ]
+            }
+        )
+
+        # Explicit JSON null must be rejected for Vec / bool fields that only use #[serde(default)].
+        null_cases = [
+            ("exports is null", {"exports": None}, r"mounts\.exports: expected a list"),
+            (
+                "replaces is null",
+                {
+                    "exports": [
+                        {
+                            "point": "hya.api/x",
+                            "topology": "exclusive",
+                            "mode": "scoped",
+                            "replaces": None,
+                        }
+                    ]
+                },
+                r"mounts\.exports\[hya\.api/x\]\.replaces: expected a list",
+            ),
+            (
+                "before is null",
+                {
+                    "exports": [
+                        {
+                            "point": "hya.hook/chat.params",
+                            "topology": "pipeline",
+                            "mode": "scoped",
+                            "before": None,
+                        }
+                    ]
+                },
+                r"mounts\.exports\[hya\.hook/chat\.params\]\.before: expected a list",
+            ),
+            (
+                "after is null",
+                {
+                    "exports": [
+                        {
+                            "point": "hya.hook/chat.params",
+                            "topology": "pipeline",
+                            "mode": "scoped",
+                            "after": None,
+                        }
+                    ]
+                },
+                r"mounts\.exports\[hya\.hook/chat\.params\]\.after: expected a list",
+            ),
+            (
+                "streams is null",
+                {
+                    "exports": [
+                        {
+                            "point": "hya.api/x",
+                            "topology": "exclusive",
+                            "mode": "scoped",
+                            "streams": None,
+                        }
+                    ]
+                },
+                r"mounts\.exports\[hya\.api/x\]: streams must be a boolean",
+            ),
+        ]
+        for label, bad_mounts, pattern in null_cases:
+            with self.subTest(case=label):
+                with self.assertRaisesRegex(ValueError, pattern):
+                    validate_mounts(bad_mounts, bundle_id="hya/multi-agent")
 
 
 if __name__ == "__main__":
