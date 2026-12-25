@@ -8,7 +8,9 @@ import re
 
 from registry_metadata import (
     NATIVE_TARGETS, PROFILES, SDK_FALLBACK_TARGET, V2_PROFILE_ADDITIONS, V2_PROFILE_REMOVALS,
-    check_sdk_version, read, sdk_url, sdk_url_template, version_key, write,
+    check_sdk_features, check_sdk_version, parse_host_version_req, read, sdk_url,
+    sdk_url_template, validate_catalog_mount_graph, validate_mounts,
+    validate_unified_bus_host_gating, version_key, write,
 )
 
 REPO = "https://github.com/chrono-foundry/hya-bundles"
@@ -60,9 +62,10 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
          hya_version_req=None):
     if not local and (not tag or not re.fullmatch(r"[0-9a-f]{40}", commit or "")):
         raise ValueError("expected the release tag and full bundle source commit")
-    if hya_version_req is not None and (protocol != 2 or not re.fullmatch(
-            r">=(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", hya_version_req)):
-        raise ValueError("expected a Registry v2 minimum host version such as >=0.67.3")
+    if hya_version_req is not None:
+        if protocol != 2:
+            raise ValueError("expected a Registry v2 minimum host version such as >=0.67.3")
+        parse_host_version_req(hya_version_req)
     if local and protocol != 2:
         raise ValueError("--local is available only for Registry v2")
     checksums = {}
@@ -116,6 +119,16 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
         sdk_version = row.get("sdk_version")
         if sdk_version is not None:
             check_sdk_version(sdk_version)
+        sdk_features = row.get("sdk_features")
+        if sdk_features is not None:
+            if protocol != 2:
+                raise ValueError(f"{bundle_id}: sdk_features is only supported in Registry v2")
+            check_sdk_features(sdk_features, sdk_version=sdk_version)
+        mounts = row.get("mounts")
+        if mounts is not None:
+            if protocol != 2:
+                raise ValueError(f"{bundle_id}: mounts is only supported in Registry v2")
+            validate_mounts(mounts, bundle_id=bundle_id)
         kind = row["runtime_kind"]
         native = kind == "native"
         major = row.get("abi_version", 2 if native and protocol == 1 else None)
@@ -147,6 +160,8 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
 
         release = dict(version=version, published_at=now, requires=row["requires"],
                        runtime_kind=kind, artifacts=artifacts)
+        if mounts is not None:
+            release["mounts"] = mounts
         if hya_version_req is not None:
             # Older hosts skip this release and keep resolving the newest one they accept.
             release["hya_version_req"] = hya_version_req
@@ -160,6 +175,8 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
                         abi_sdk_url_template=sdk_url_template(sdk_version),
                         compatible_abi_sdk=sdk_url(sdk_version, SDK_FALLBACK_TARGET),
                     )
+                    if sdk_features is not None:
+                        source["sdk_features"] = sdk_features
                 else:
                     if len(legacy_sdks) != 1:
                         raise ValueError(
@@ -168,6 +185,16 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
                     legacy_sdk, = legacy_sdks
                     source["compatible_abi_sdk"] = f"{download}/{legacy_sdk}"
             release["source"] = source
+        if protocol == 2:
+            check_release = release
+            if local and (sdk_version is not None or sdk_features is not None):
+                check_source = {}
+                if sdk_version is not None:
+                    check_source["sdk_version"] = sdk_version
+                if sdk_features is not None:
+                    check_source["sdk_features"] = sdk_features
+                check_release = dict(release, source=check_source)
+            validate_unified_bus_host_gating(bundle_id, check_release)
 
         path = root / "bundles" / f"{bundle_id}.json"
         manifest = read(path) if path.exists() else dict(
@@ -208,6 +235,17 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
             )
 
     if protocol == 2:
+        latest_releases = {}
+        bundles_dir = root / "bundles"
+        if bundles_dir.exists():
+            for existing_path in sorted(bundles_dir.rglob("*.json")):
+                existing = read(existing_path)
+                if existing.get("versions"):
+                    latest_releases[existing["id"]] = existing["versions"][0]
+        for document in writes.values():
+            if "versions" in document and document["versions"]:
+                latest_releases[document["id"]] = document["versions"][0]
+        validate_catalog_mount_graph(latest_releases)
         for name in PROFILES:
             profile = read(Path(f"v1/profiles/{name}.json"))
             # Members carry no version: each host installs the newest release it accepts.
