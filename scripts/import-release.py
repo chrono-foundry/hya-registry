@@ -13,8 +13,8 @@ from registry_metadata import (
     validate_unified_bus_host_gating, version_key, write,
 )
 
-REPO = "https://github.com/chrono-foundry/hya-bundles"
 HYA_REPO = "https://github.com/chrono-foundry/hya"
+REPO = HYA_REPO
 V3_FIELDS = ("encoding", "required_interfaces", "optional_interfaces")
 
 
@@ -59,7 +59,7 @@ def import_snapshots(root, assets, checksums, targets, download, hya_versions):
 
 
 def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=False,
-         hya_version_req=None):
+         hya_version_req=None, repo=None):
     if not local and (not tag or not re.fullmatch(r"[0-9a-f]{40}", commit or "")):
         raise ValueError("expected the release tag and full bundle source commit")
     if hya_version_req is not None:
@@ -81,7 +81,8 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
 
     root = Path(f"v{protocol}")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    download = "v2/artifacts" if local else f"{REPO}/releases/download/{tag}"
+    repo_url = (repo or REPO).rstrip("/")
+    download = "v2/artifacts" if local else f"{repo_url}/releases/download/{tag}"
     tier = "local" if local else "official"
     records = defaultdict(list)
     targets = set()
@@ -166,7 +167,7 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
             # Older hosts skip this release and keep resolving the newest one they accept.
             release["hya_version_req"] = hya_version_req
         if native and not local:
-            source = dict(git_url=f"{REPO}.git", commit=commit, subdir=row["subdir"],
+            source = dict(git_url=f"{repo_url}.git", commit=commit, subdir=row["subdir"],
                           crate_dir=row["crate_dir"], abi_version=major, **compatibility)
             if major == 3:
                 if sdk_version is not None:
@@ -265,7 +266,7 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
                            bundles=[index[key] for key in sorted(index)]))
 
 
-if __name__ == "__main__":
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("tag", nargs="?", help="Bundle release tag")
@@ -277,6 +278,13 @@ if __name__ == "__main__":
                         help="Compatible Hya host version to record on new v1 ABI snapshots")
     parser.add_argument("--hya-version-req", metavar=">=X.Y.Z",
                         help="Minimum Hya host for the releases this Registry v2 import adds")
-    args = parser.parse_args()
+    parser.add_argument("--repo", default=HYA_REPO,
+                        help="Source repository URL for release download and git source URLs")
+    return parser
+
+
+if __name__ == "__main__":
+    args = build_parser().parse_args()
     main(args.directory, args.tag, args.commit, args.hya_version,
-         protocol=args.protocol, local=args.local, hya_version_req=args.hya_version_req)
+         protocol=args.protocol, local=args.local, hya_version_req=args.hya_version_req,
+         repo=args.repo)
