@@ -804,6 +804,43 @@ class ImportReleaseTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, pattern):
                     validate_mounts(bad_mounts, bundle_id="hya/multi-agent")
 
+    def test_v2_release_repo_defaults_to_hya_and_accepts_explicit_override(self):
+        self.assertEqual(IMPORTER.REPO, IMPORTER.HYA_REPO)
+        self.assertEqual(IMPORTER.REPO, "https://github.com/chrono-foundry/hya")
+        parsed_default = IMPORTER.build_parser().parse_args(["assets", "bundle-v0.7.0", "c" * 40])
+        self.assertEqual(parsed_default.repo, IMPORTER.HYA_REPO)
+        legacy_repo = "https://github.com/chrono-foundry/hya-bundles"
+        parsed_legacy = IMPORTER.build_parser().parse_args(
+            ["assets", "v0.6.0", "c" * 40, "--repo", legacy_repo]
+        )
+        self.assertEqual(parsed_legacy.repo, legacy_repo)
+
+        IMPORTER.main(
+            self.make_assets(3, "0.2.0", sdk_version="1.0.0"),
+            "bundle-v0.7.0", "c" * 40, protocol=2,
+        )
+        release = read(Path("v2/bundles/hya/multi-agent.json"))["versions"][0]
+        self.assertEqual(release["source"]["git_url"], f"{IMPORTER.HYA_REPO}.git")
+        self.assertTrue(all(
+            a["download_url"].startswith(f"{IMPORTER.HYA_REPO}/releases/download/bundle-v0.7.0/")
+            and a["sigstore_bundle_url"].startswith(
+                f"{IMPORTER.HYA_REPO}/releases/download/bundle-v0.7.0/"
+            )
+            for a in release["artifacts"]
+        ))
+
+        IMPORTER.main(
+            self.make_assets(3, "0.2.1", sdk_version="1.0.0"),
+            "v0.6.0", "d" * 40, protocol=2, repo=f"{legacy_repo}/",
+        )
+        legacy_release = read(Path("v2/bundles/hya/multi-agent.json"))["versions"][0]
+        self.assertEqual(legacy_release["source"]["git_url"], f"{legacy_repo}.git")
+        self.assertTrue(all(
+            a["download_url"].startswith(f"{legacy_repo}/releases/download/v0.6.0/")
+            and a["sigstore_bundle_url"].startswith(f"{legacy_repo}/releases/download/v0.6.0/")
+            for a in legacy_release["artifacts"]
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()

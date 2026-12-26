@@ -3,7 +3,10 @@
 This repository serves the Hya bundle catalog from
 `https://raw.githubusercontent.com/chrono-foundry/hya-registry/main`.
 Registry v2 describes Native ABI v3 and portable bundles. Its `default`
-profile lists 21 first-party packages.
+profile lists 21 first-party packages. Official bundle sources now live in
+[`chrono-foundry/hya`](https://github.com/chrono-foundry/hya/tree/main/bundle)
+under `bundle/`; `chrono-foundry/hya-bundles` is archived and retained for
+historical v2 release assets.
 
 ## Use and refresh the catalog
 
