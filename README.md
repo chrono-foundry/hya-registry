@@ -74,6 +74,8 @@ the deprecation so that strict v1 clients still receive the original
 discovery fields. Use `--protocol 1` for legacy release imports. They merge
 new versions and ABI artifacts into the history.
 
-The advisory release workflow signs the exact bytes of `v1/advisories.json`
-on an `advisories-v*` tag. Publish those exact advisory bytes and the detached
-proof together at both advisory routes.
+The advisory release workflow refreshes and signs the exact bytes of
+`v1/advisories.json` every week and commits them with their detached proof at
+both advisory routes. Clients reject a feed older than 30 days, so a failed run
+needs attention before that. To publish a new entry, merge it to
+`v1/advisories.json` and run the workflow on main.
