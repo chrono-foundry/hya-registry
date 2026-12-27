@@ -821,6 +821,7 @@ class ImportReleaseTest(unittest.TestCase):
         )
         release = read(Path("v2/bundles/hya/multi-agent.json"))["versions"][0]
         self.assertEqual(release["source"]["git_url"], f"{IMPORTER.HYA_REPO}.git")
+        self.assertEqual(release["source"]["subdir"], "bundle/bundles/multi-agent")
         self.assertTrue(all(
             a["download_url"].startswith(f"{IMPORTER.HYA_REPO}/releases/download/bundle-v0.7.0/")
             and a["sigstore_bundle_url"].startswith(
@@ -835,6 +836,7 @@ class ImportReleaseTest(unittest.TestCase):
         )
         legacy_release = read(Path("v2/bundles/hya/multi-agent.json"))["versions"][0]
         self.assertEqual(legacy_release["source"]["git_url"], f"{legacy_repo}.git")
+        self.assertEqual(legacy_release["source"]["subdir"], "bundles/multi-agent")
         self.assertTrue(all(
             a["download_url"].startswith(f"{legacy_repo}/releases/download/v0.6.0/")
             and a["sigstore_bundle_url"].startswith(f"{legacy_repo}/releases/download/v0.6.0/")

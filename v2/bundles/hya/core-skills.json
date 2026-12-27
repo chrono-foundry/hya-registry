@@ -5,6 +5,23 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.1.2",
+      "published_at": "2026-12-27T17:41:22+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--core-skills-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya/releases/download/bundle-v0.7.0/hya--core-skills-any.hyabundle",
+          "sha256": "08c942857eb661ed0a39ab7a2490b5624ef4d8b1d3be5980dc036c79fe2b9660",
+          "size_bytes": 31940,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya/releases/download/bundle-v0.7.0/hya--core-skills-any.hyabundle.sigstore.json"
+        }
+      ],
+      "hya_version_req": ">=0.68.2"
+    },
+    {
       "version": "0.1.1",
       "published_at": "2026-12-19T20:28:18+00:00",
       "requires": [],

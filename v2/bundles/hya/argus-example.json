@@ -5,6 +5,23 @@
   "trust_tier": "official",
   "versions": [
     {
+      "version": "0.1.1",
+      "published_at": "2026-12-27T17:41:22+00:00",
+      "requires": [],
+      "runtime_kind": "static",
+      "artifacts": [
+        {
+          "target": "any",
+          "filename": "hya--argus-example-any.hyabundle",
+          "download_url": "https://github.com/chrono-foundry/hya/releases/download/bundle-v0.7.0/hya--argus-example-any.hyabundle",
+          "sha256": "56da3cf693db09e6dd2fa8a73c6042ddedc385a62717e33886144c307b4605dc",
+          "size_bytes": 20085,
+          "sigstore_bundle_url": "https://github.com/chrono-foundry/hya/releases/download/bundle-v0.7.0/hya--argus-example-any.hyabundle.sigstore.json"
+        }
+      ],
+      "hya_version_req": ">=0.68.2"
+    },
+    {
       "version": "0.1.0",
       "published_at": "2026-12-03T20:35:51+00:00",
       "requires": [],

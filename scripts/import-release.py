@@ -167,7 +167,9 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
             # Older hosts skip this release and keep resolving the newest one they accept.
             release["hya_version_req"] = hya_version_req
         if native and not local:
-            source = dict(git_url=f"{repo_url}.git", commit=commit, subdir=row["subdir"],
+            # Inventories name paths relative to the bundle workspace, which is bundle/ in hya.
+            subdir = f'bundle/{row["subdir"]}' if repo_url == HYA_REPO else row["subdir"]
+            source = dict(git_url=f"{repo_url}.git", commit=commit, subdir=subdir,
                           crate_dir=row["crate_dir"], abi_version=major, **compatibility)
             if major == 3:
                 if sdk_version is not None:
