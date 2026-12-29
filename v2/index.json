@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T17:41:22+00:00",
+  "generated_at": "2026-12-29T14:45:49+00:00",
   "profiles": [
     "default",
     "minimal",
@@ -409,7 +409,7 @@
         "services",
         "apis"
       ],
-      "latest_version": "0.2.9",
+      "latest_version": "0.2.10",
       "tags": [],
       "supported_targets": [
         "aarch64-apple-darwin",
