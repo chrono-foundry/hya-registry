@@ -30,7 +30,10 @@ inventory and native inventories for x86-64 Linux, ARM64 Linux, and ARM64
 macOS. A published bundle version names fixed bytes: re-importing identical
 artifacts leaves the bundle manifests unchanged, and the importer rejects a
 release whose artifact for an already published version and target differs,
-so bump the bundle's version whenever its archive changes. Pass
+so bump the bundle's version whenever its archive changes.
+A release of the hya repository carries archives only for the bundles that
+changed, and its inventories list all of them: the importer adds the carried
+bundles and leaves the others as they are. Pass
 `--hya-version-req '>=X.Y.Z'` when the release was verified only on newer
 hosts: the releases this import adds then carry that requirement, and an older
 host keeps installing the newest release it accepts. The v3 source

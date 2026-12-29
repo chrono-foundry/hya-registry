@@ -202,6 +202,28 @@ class ImportReleaseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid compatible ABI SDK fallback URL"):
             VALIDATOR.validate_catalog(2)
 
+    def test_v2_import_takes_only_the_bundles_a_partial_release_carries(self):
+        IMPORTER.main(self.make_assets(3, "0.2.0"), "v0.2.0", "c" * 40, protocol=2)
+        before = contents(Path("v2/bundles"))
+        assets = self.make_assets(3, "0.2.1")
+        changed = "hya--multi-agent-"
+        lines = (assets / "SHA256SUMS").read_text().splitlines(keepends=True)
+        partial = [line for line in lines if ".hyabundle" not in line or changed in line]
+        (assets / "SHA256SUMS").write_text("".join(partial))
+        IMPORTER.main(assets, "v0.2.1", "d" * 40, protocol=2)
+        after = contents(Path("v2/bundles"))
+        path = Path("hya/multi-agent.json")
+        self.assertEqual([p for p in after if after[p] != before.get(p)], [path])
+        self.assertEqual([v["version"] for v in json.loads(after[path])["versions"]], ["0.2.1", "0.2.0"])
+
+        missing = [line for line in partial if f"{changed}aarch64-apple-darwin.hyabundle\n" not in line]
+        (assets / "SHA256SUMS").write_text("".join(missing))
+        with self.assertRaisesRegex(ValueError, "missing release archive"):
+            IMPORTER.main(assets, "v0.2.1", "d" * 40, protocol=2)
+        (assets / "SHA256SUMS").write_text("".join(line for line in lines if ".hyabundle" not in line))
+        with self.assertRaisesRegex(ValueError, "no archive of a listed bundle"):
+            IMPORTER.main(assets, "v0.2.1", "d" * 40, protocol=2)
+
     def test_v2_host_requirement_applies_only_to_added_releases(self):
         IMPORTER.main(self.make_assets(3, "0.2.0"), "v0.2.0", "c" * 40, protocol=2)
         IMPORTER.main(self.make_assets(3, "0.2.1"), "v0.2.1", "d" * 40, protocol=2,

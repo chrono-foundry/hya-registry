@@ -93,6 +93,13 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
         targets.add(target)
         for item in read(path):
             records[item["id"]].append((target, item))
+    # hya releases carry archives only for the bundles that changed, but list all of them.
+    unchanged = [bundle_id for bundle_id, entries in records.items()
+                 if not any(item["filename"] in checksums for _, item in entries)]
+    if len(unchanged) == len(records):
+        raise ValueError("the release holds no archive of a listed bundle")
+    for bundle_id in unchanged:
+        del records[bundle_id]
     native_targets = targets - {"any"}
     if ("any" not in targets or not native_targets or not native_targets <= NATIVE_TARGETS
             or (not local and native_targets != NATIVE_TARGETS)):
@@ -147,6 +154,8 @@ def main(assets, tag=None, commit=None, hya_versions=(), *, protocol=1, local=Fa
                 raise ValueError(f"{bundle_id}: target inventories disagree")
             filename = item["filename"]
             signature = f"{filename}.sigstore.json"
+            if filename not in checksums:
+                raise ValueError(f"{filename}: missing release archive")
             artifact = dict(target=target, filename=filename, download_url=f"{download}/{filename}",
                             sha256=checksums[filename], size_bytes=(assets / filename).stat().st_size)
             if not local:
